@@ -69,10 +69,9 @@
           <p class="eyebrow">DISTRIBUTED SYSTEMS · AI INFRASTRUCTURE</p>
           <h3>Atlas<span>Resource-aware scheduling for CPU/GPU workloads</span></h3>
           <p class="project-period">Sep 2026 – Present</p>
-          <p>Atlas is a distributed resource-aware job scheduler I’m developing in Go for heterogeneous AI workloads, building on a <a href="https://github.com/G1lollipop/atlas/blob/main/docs/PROVENANCE.md">Taskflow snapshot</a>. I added worker capability registration, CPU/RAM/GPU requirements, and explicit scheduler assignment: the scheduler selects a compatible worker and reserves resources transactionally before that worker claims the run. Bounded worker pools execute concurrent jobs, while FirstFit, LeastLoaded, BestFit, and PriorityAware policies make placement trade-offs testable.</p>
-          <p>Execution uses renewable leases, separate worker heartbeats, and graceful shutdown. Atlas provides at-least-once delivery with stable execution keys for idempotent side effects, retries with capped jitter, cancellation, and operational dead-letter APIs. I verified coordination with 32-worker database tests and seven process-failure scenarios covering worker crashes after a committed side effect, leader termination, lease loss, timeouts, dependency connection failures, and SIGTERM draining.</p>
-          <p>I persisted trace context so a job can be followed from HTTP submission through scheduling, worker execution, and result storage. Queue, reservation, and failure metrics support fleet monitoring. Kubernetes configurations separate CPU and GPU worker pools and include optional queue-depth scaling through KEDA; these manifests are statically validated, with live cluster and real GPU execution still to be tested.</p>
-          <p>A local benchmark matrix completed all 9,000 jobs across 30 trials using simulated 50 ms handlers. Median whole-batch throughput rose from 25.0 jobs/s with one worker to 88.6 with eight and 97.2 with sixteen. The 9.8% gain from doubling eight workers to sixteen exposed diminishing returns; I investigated polling and database coordination costs and compared FirstFit with BestFit on a 70% CPU / 20% small-GPU / 10% large-GPU workload. The published reports retain raw data, failure assertions, and the limits of these local simulations.</p>
+          <p>I built on a <a href="https://github.com/G1lollipop/atlas/blob/main/docs/PROVENANCE.md">Taskflow snapshot</a> to schedule jobs across workers with different CPU, memory and GPU capacity. The Go scheduler reserves resources in PostgreSQL before a worker claims a job. Renewable leases let another worker recover interrupted work, and stable execution keys let handlers deduplicate side effects.</p>
+          <p>A local benchmark completed 9,000 jobs across 30 trials with simulated 50 ms handlers. Raising the worker count from one to sixteen increased median throughput from 25.0 to 97.2 jobs/s. In a separate eight-worker polling experiment, throughput rose from 88.6 to 101.1 jobs/s and p95 queue wait fell from 2.06 to 1.84 seconds.</p>
+          <p>Seven process-failure scenarios exercised worker crashes, leader failover and lease loss. OpenTelemetry traces connect each submission to its scheduling decision, worker execution and stored result.</p>
           <div class="tags">
             <span>Go</span><span>PostgreSQL</span><span>Resource-aware scheduling</span><span>OpenTelemetry</span><span>Kubernetes</span>
           </div>
@@ -102,11 +101,9 @@
         <div class="project-copy">
           <p class="eyebrow">FULL-STACK ENGINEERING · APPLIED AI</p>
           <h3>FitCore<span>AI-powered fitness platform</span></h3>
-          <p class="project-period">Jan 2026 – Apr 2026</p>
-          <p>FitCore is a full-stack fitness and nutrition platform built around coaching conversations and easier food logging. People can describe food in text, use voice transcripts, or add food photos; the food-logging flow reached 91% recognition accuracy while reducing manual entry.</p>
-          <p>For nutrition extraction from typed and transcribed descriptions, I fine-tuned a lightweight model with LoRA/SFT. Compared with a large-model baseline, it reduced inference cost by 75% and latency from 600 ms to under 150 ms, while keeping extraction accuracy within one percentage point of the baseline.</p>
-          <p>The coaching experience uses hybrid retrieval: BM25 and vector search are combined with RRF fusion, then a cross-encoder reranks the results. When a question is ambiguous, the system uses conversation context to rewrite it, adjusts the retrieval top-k to the question complexity and corpus size, and selects evidence for source-cited answers.</p>
-          <p>To personalize conversations across sessions, I added token-budgeted context and rolling summaries, and stored fitness goals and dietary preferences in user profiles. This lets coaching use relevant history without resending full chat transcripts.</p>
+          <p>FitCore turns meal descriptions, voice transcripts and photos into food logs. Quick Log can split one message into food and workout entries. A question about dinner or a reminder to exercise should leave the journal untouched.</p>
+          <p>I fine-tuned a Qwen nutrition parser with LoRA/SFT. Quick Log gives it eight seconds per food item, then uses Gemini’s validated estimate if the parser times out. A PostgreSQL transaction saves the entries and updates daily totals together.</p>
+          <p>On a frozen Flash Lite evaluation, the revised parser made zero false saves across seven inputs that called for no entry, down from four. Both versions handled all six genuine entries and all three mixed inputs correctly. The coaching service combines BM25 and vector search with optional reranking for source-cited answers.</p>
           <div class="tags">
             <span>Next.js</span><span>FastAPI</span><span>Supabase</span><span>pgvector</span><span>LoRA/SFT</span><span>RAG</span>
           </div>
@@ -114,6 +111,7 @@
             <a href="https://fitcore-web-eight.vercel.app/" target="_blank" rel="noopener">Open live demo ↗</a>
             <span class="link-note">Sign-in required</span>
             <a href="https://github.com/G1lollipop/fitcore" target="_blank" rel="noopener">View source on GitHub ↗</a>
+            <a href="https://github.com/G1lollipop/fitcore/blob/main/docs/quick-log-eval.md">Quick Log evaluation ↗</a>
           </div>
         </div>
         <aside class="project-visual" aria-label="FitCore retrieval pipeline">
@@ -130,6 +128,20 @@
           <p class="caption">From question to contextual response.</p>
         </aside>
       </article>
+      <div class="contribution-grid">
+        <a class="contribution" id="autoscaler" href="https://github.com/G1lollipop/atlas-predictive-autoscaler">
+          <h3>Atlas Predictive Autoscaler</h3>
+          <p>A ridge model forecasts three minutes of arrivals to size Atlas worker pools. On three held-out days of synthetic periodic CPU traffic, it averaged 4,092 queued job-minutes per day versus 91,276 for queue-triggered scaling. Each policy used 5,040 worker-minutes per day.</p>
+          <p>On periodic GPU traffic, the forecast policy accumulated 55.8% more backlog than the queue trigger under the tighter GPU budget.</p>
+          <span class="contribution-link">Explore the model and replay results ↗</span>
+        </a>
+        <a class="contribution" id="fraud-risk" href="https://github.com/G1lollipop/fraud-risk-scoring">
+          <h3>Fraud Risk Scoring</h3>
+          <p>Which 100 cards should a reviewer investigate today when fraud labels arrive seven days late? I built a daily scoring pipeline and tested it on 267,908 simulated transactions across two forward evaluation windows.</p>
+          <p>Across 2,800 reviews, gradient boosting with card and terminal history flagged 368 fraud-positive card-days. Logistic regression with card history flagged 144. Daily card Precision@100 rose from 5.14% to 13.14%.</p>
+          <span class="contribution-link">Explore the pipeline and daily review results ↗</span>
+        </a>
+      </div>
     </section>
 
     <section id="open-source" class="section" aria-labelledby="open-source-title">
@@ -142,7 +154,7 @@
         <a class="contribution" href="https://github.com/BerriAI/litellm/pull/47053">
           <span class="contribution-top"><span>LiteLLM</span><span>01 ↗</span></span>
           <h3>Clearer permission errors</h3>
-          <p>Proposed an actionable 403 response for Enterprise permission rejections in the proxy API.</p>
+          <p>Proposed returning HTTP 403 for Enterprise permission rejections in the proxy API. The pull request was closed without merging.</p>
           <span class="contribution-link">View pull request</span>
         </a>
         <a class="contribution" href="https://github.com/confident-ai/deepeval/pull/3478">
