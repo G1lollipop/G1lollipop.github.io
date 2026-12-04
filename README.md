@@ -1,23 +1,25 @@
 # Hongbo Yu — Engineering Portfolio
 
-A personal website introducing my software engineering and applied AI work. It brings my experience, projects, education, and contact information together in one place for internship applications.
+A one-page site for recruiters and hiring managers: who I am, what I'm looking for, where I've worked, and what I've built, with each result linked to the benchmark or evaluation behind it.
 
 **Live site:** [g1lollipop.github.io](https://g1lollipop.github.io/)
 
-## Explore the site
+## What's on the page
 
-- **Experience:** agent development at Autoagents and backend engineering at Aqumon.
-- **Projects:** summaries of distributed systems and applied AI work, with links to source code or a live demo where available.
-- **Background:** education, technical toolkit, and ways to get in touch.
+1. **At a glance**: target role and availability, education, internships, focus and core stack, plus four headline results.
+2. **Strengths**: backend services, distributed systems and applied AI, each with proof.
+3. **Experience**: Autoagents (agent development) and Aqumon (backend development).
+4. **Projects**: Atlas, FitCore and LSM-KV, with links to code, benchmarks, failure tests and evaluations.
+5. **Skills, education and contact**, with the resume PDF one click away from anywhere on the page.
 
-The site presents these details directly on the page, so visitors can read them without downloading a resume.
+The numbers on the page match the resume in `assets/Hongbo_Yu_Resume.pdf`. When the resume changes, update both.
 
 ## How it is built
 
-The homepage uses plain HTML and CSS. `index.html` contains the page content, and `styles.css` handles the responsive layout, keyboard focus styles, and print styles. No JavaScript or build step is required.
+Plain HTML and CSS: `index.html` holds the content and `styles.css` the layout, including mobile, focus and print styles. There is no JavaScript and no build step.
 
-To preview changes locally, open `index.html` in a browser or run `python -m http.server 8765` from the repository root and visit `http://localhost:8765`.
+To preview locally, run `python -m http.server 8765` from the repository root and open `http://localhost:8765`.
 
 ## Publishing
 
-GitHub Pages serves the repository root on the `master` branch at [g1lollipop.github.io](https://g1lollipop.github.io/). Update `index.html` for content changes and `styles.css` for layout changes.
+GitHub Pages serves the repository root on the `master` branch at [g1lollipop.github.io](https://g1lollipop.github.io/).
