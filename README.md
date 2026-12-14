@@ -1,6 +1,6 @@
 # Hongbo Yu
 
-Personal portfolio for software engineering and AI engineering opportunities.
+Personal portfolio for Software Engineering (SWE) and Machine Learning Engineering (MLE) opportunities.
 
 **Live site** [g1lollipop.github.io](https://g1lollipop.github.io/)
 
@@ -9,7 +9,7 @@ The portfolio presents selected work in backend engineering, distributed systems
 ## Resume downloads
 
 - [Software Engineering resume](https://g1lollipop.github.io/assets/Hongbo_Yu_SWE.pdf)
-- [AI Engineering resume](https://g1lollipop.github.io/assets/Hongbo_Yu_AIE.pdf)
+- [Machine Learning Engineering resume](https://g1lollipop.github.io/assets/Hongbo_Yu_MLE.pdf)
 - [Resume PDF](https://g1lollipop.github.io/assets/Hongbo_Yu_Resume.pdf) is the established SWE resume URL.
 
 ## Contact

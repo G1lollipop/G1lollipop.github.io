@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hongbo Yu — Software Engineering &amp; AI Engineering</title>
-  <meta name="description" content="Hongbo Yu, Rice M.C.S. student expected to graduate in December 2027. Seeking Summer 2027 software engineering and AI engineering internships.">
+  <title>Hongbo Yu — Software Engineering &amp; Machine Learning Engineering</title>
+  <meta name="description" content="Hongbo Yu, Rice M.C.S. student expected to graduate in December 2027. Seeking Summer 2027 software engineering and machine learning engineering internships.">
   <meta name="theme-color" content="#f3f2eb">
   <link rel="canonical" href="https://g1lollipop.github.io/">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://g1lollipop.github.io/">
-  <meta property="og:title" content="Hongbo Yu — Software Engineering &amp; AI Engineering">
-  <meta property="og:description" content="Rice M.C.S. student seeking Summer 2027 internships in software engineering and AI engineering.">
+  <meta property="og:title" content="Hongbo Yu — Software Engineering &amp; Machine Learning Engineering">
+  <meta property="og:description" content="Rice M.C.S. student seeking Summer 2027 internships in software engineering and machine learning engineering.">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="./styles.css">
   <script type="application/ld+json">
@@ -73,7 +73,7 @@
   <main id="main">
     <section class="hero wrap" id="top" aria-labelledby="name">
       <div class="hero-copy">
-        <p class="availability"><span class="availability-dot" aria-hidden="true"></span>Seeking Summer 2027 internships <span aria-hidden="true">·</span> SWE and AI Engineering <span aria-hidden="true">·</span> Open to relocation</p>
+        <p class="availability"><span class="availability-dot" aria-hidden="true"></span>Seeking Summer 2027 internships <span aria-hidden="true">·</span> SWE and Machine Learning Engineering (MLE) <span aria-hidden="true">·</span> Open to relocation</p>
         <h1 id="name">Hongbo Yu <span class="aka">(Herbert)</span></h1>
         <p class="hero-role">Backend engineering <span aria-hidden="true">/</span> distributed systems <span aria-hidden="true">/</span> applied AI</p>
         <p class="hero-intro">At Autoagents, I built agents that resume a ticket after staff step in. At Aqumon, I worked on payments and authentication.</p>
@@ -95,10 +95,10 @@
             <span class="resume-desc">Backend <span aria-hidden="true">·</span> distributed systems <span aria-hidden="true">·</span> PDF</span>
             <span class="resume-arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="resume-option resume-ai" href="./assets/Hongbo_Yu_AIE.pdf" target="_blank" rel="noopener" aria-label="Open the AI Engineering resume PDF in a new tab">
-            <span class="resume-index">02 <span aria-hidden="true">/</span> AI</span>
-            <strong>AI Engineering</strong>
-            <span class="resume-desc">Applied AI <span aria-hidden="true">·</span> evaluation <span aria-hidden="true">·</span> PDF</span>
+          <a class="resume-option resume-mle" href="./assets/Hongbo_Yu_MLE.pdf" target="_blank" rel="noopener" aria-label="Open the Machine Learning Engineering resume PDF in a new tab">
+            <span class="resume-index">02 <span aria-hidden="true">/</span> MLE</span>
+            <strong>Machine Learning Engineering</strong>
+            <span class="resume-desc">Applied ML <span aria-hidden="true">·</span> evaluation <span aria-hidden="true">·</span> PDF</span>
             <span class="resume-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
@@ -159,13 +159,39 @@
             <p class="result-detail">Estimates within the reference calorie range across 156 held-out food phrases. The v2 pipeline included Gemini fallback.</p>
           </div>
           <p class="evidence-limit">This end-to-end comparison changes both the model and the computation, so it does not isolate a single component.</p>
-          <p class="project-detail">The v2 path retrieves USDA candidates with BM25 and dense search, uses untuned Gemma 4 E4B for food and portion selection, then calculates nutrients in Python.</p>
+          <p class="project-detail">The v2 path retrieves USDA candidates with BM25 and dense search, uses untuned Gemma 4 E4B for food and portion selection, then calculates nutrients in Python. A controlled LoRA-versus-untuned comparison on 138 reused development examples could not confirm a gain.</p>
           <p class="project-detail">The online demo runs fixed examples and keeps changes in memory. The coaching service retrieves evidence and returns cited answers.</p>
           <nav class="project-links" aria-label="FitCore resources">
             <a href="https://github.com/G1lollipop/fitcore" target="_blank" rel="noopener">Code</a>
             <a href="https://github.com/G1lollipop/fitcore/blob/main/nutrition/eval/results/r6-5-test.md" target="_blank" rel="noopener">Evaluation report</a>
             <a href="https://fitcore-web-eight.vercel.app/quick-log-demo.html" target="_blank" rel="noopener">Fixed-example demo</a>
             <a href="https://github.com/G1lollipop/fitcore/blob/main/rag/README.md" target="_blank" rel="noopener">Coach retrieval service</a>
+          </nav>
+        </article>
+
+        <article class="project project-fraud" id="fraud-risk-scoring" aria-labelledby="fraud-title">
+          <div class="project-topline">
+            <div>
+              <p class="project-type">Applied ML <span aria-hidden="true">/</span> risk ranking</p>
+              <h3 id="fraud-title">Fraud Risk Scoring <span>Daily card-review ranking</span></h3>
+            </div>
+          </div>
+          <p class="project-summary">A temporal evaluation over 267,908 simulated transactions, split into two forward 14-day windows with a seven-day label delay.</p>
+          <dl class="metric-grid">
+            <div class="metric">
+              <dt>Fraud-positive card-days</dt>
+              <dd><span class="metric-value">368 vs 144</span><span class="metric-note">Across the same 2,800 review slots.</span></dd>
+            </div>
+            <div class="metric">
+              <dt>Precision@100</dt>
+              <dd><span class="metric-value">+8.00 pp</span><span class="metric-note">13.14% vs 5.14% in the forward evaluation.</span></dd>
+            </div>
+          </dl>
+          <p class="project-detail">Gradient boosting with terminal history was compared with logistic regression using card-spending history. Both the feature set and estimator changed, so the result does not isolate a model-only effect.</p>
+          <nav class="project-links" aria-label="Fraud Risk Scoring resources">
+            <a href="https://github.com/G1lollipop/fraud-risk-scoring/blob/bcd6c36973b4778634a06e160d8c0d994255aa33/fraudrisk/core.py" target="_blank" rel="noopener">Features and label timing</a>
+            <a href="https://github.com/G1lollipop/fraud-risk-scoring/blob/bcd6c36973b4778634a06e160d8c0d994255aa33/results/forward_v1/final/summary.json" target="_blank" rel="noopener">Forward evaluation</a>
+            <a href="https://github.com/G1lollipop/fraud-risk-scoring/blob/bcd6c36973b4778634a06e160d8c0d994255aa33/results/forward_v1/final/daily_metrics.csv" target="_blank" rel="noopener">Daily review counts</a>
           </nav>
         </article>
 
@@ -197,7 +223,6 @@
 
         <aside class="more-work" aria-labelledby="more-title">
           <h3 id="more-title">More work</h3>
-          <p>Over 28 simulated days, <a href="https://github.com/G1lollipop/fraud-risk-scoring" target="_blank" rel="noopener">Fraud Risk Scoring</a> raised card Precision@100 from 5.14% to 13.14% at 100 reviews per day.</p>
           <p><a href="https://github.com/confident-ai/deepeval/pull/3478" target="_blank" rel="noopener">Submitted a DeepEval pull request</a> to preserve voice data when exporting conversation datasets.</p>
         </aside>
       </div>
@@ -287,7 +312,7 @@
       <div>
         <p class="eyebrow">Get in touch</p>
         <h2 id="contact-title">Hiring for Summer 2027?</h2>
-        <p>I’m seeking software engineering and AI engineering internships in the U.S. and am open to relocation.</p>
+        <p>I’m seeking software engineering and machine learning engineering internships in the U.S. and am open to relocation.</p>
       </div>
       <div class="contact-actions">
         <a class="contact-email" href="mailto:hy75@rice.edu">hy75@rice.edu</a>
