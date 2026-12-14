@@ -1,25 +1,17 @@
-# Hongbo Yu — Engineering Portfolio
+# Hongbo Yu
 
-A one-page site for recruiters and hiring managers: who I am, what I'm looking for, where I've worked, and what I've built, with each result linked to the benchmark or evaluation behind it.
+Personal portfolio for software engineering and AI engineering opportunities.
 
-**Live site:** [g1lollipop.github.io](https://g1lollipop.github.io/)
+**Live site** [g1lollipop.github.io](https://g1lollipop.github.io/)
 
-## What's on the page
+The portfolio presents selected work in backend engineering, distributed systems, and applied AI, along with internship experience at Autoagents and Aqumon. Project results link to published benchmarks, failure checks, and evaluation reports.
 
-1. **At a glance**: target role and availability, education, internships, focus and core stack, plus four headline results.
-2. **Strengths**: backend services, distributed systems and applied AI, each with proof.
-3. **Experience**: Autoagents (agent development) and Aqumon (backend development).
-4. **Projects**: Atlas, FitCore and LSM-KV, with links to code, benchmarks, failure tests and evaluations.
-5. **Skills, education and contact**, with the resume PDF one click away from anywhere on the page.
+## Resume downloads
 
-The numbers on the page match the resume in `assets/Hongbo_Yu_Resume.pdf`. When the resume changes, update both.
+- [Software Engineering resume](https://g1lollipop.github.io/assets/Hongbo_Yu_SWE.pdf)
+- [AI Engineering resume](https://g1lollipop.github.io/assets/Hongbo_Yu_AIE.pdf)
+- [Resume PDF](https://g1lollipop.github.io/assets/Hongbo_Yu_Resume.pdf) is the established SWE resume URL.
 
-## How it is built
+## Contact
 
-Plain HTML and CSS: `index.html` holds the content and `styles.css` the layout, including mobile, focus and print styles. There is no JavaScript and no build step.
-
-To preview locally, run `python -m http.server 8765` from the repository root and open `http://localhost:8765`.
-
-## Publishing
-
-GitHub Pages serves the repository root on the `master` branch at [g1lollipop.github.io](https://g1lollipop.github.io/).
+[hy75@rice.edu](mailto:hy75@rice.edu) · [LinkedIn](https://www.linkedin.com/in/herbert-yu-rice/) · [GitHub](https://github.com/G1lollipop)
