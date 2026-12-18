@@ -4,12 +4,11 @@ Personal portfolio for Software Engineering (SWE) and Machine Learning Engineeri
 
 **Live site** [g1lollipop.github.io](https://g1lollipop.github.io/)
 
-The portfolio presents selected work in backend engineering, distributed systems, and applied AI, along with internship experience at Autoagents and Aqumon. Project results link to published benchmarks, failure checks, and evaluation reports.
+The portfolio presents six projects in backend engineering, distributed systems and machine learning, team research and open-source contributions, along with internship experience at Autoagents and Aqumon. Project results link to published benchmarks, failure checks, and evaluation reports.
 
 ## Resume downloads
 
 - [Software Engineering resume](https://g1lollipop.github.io/assets/Hongbo_Yu_SWE.pdf)
-- [Machine Learning Engineering resume](https://g1lollipop.github.io/assets/Hongbo_Yu_MLE.pdf)
 - [Resume PDF](https://g1lollipop.github.io/assets/Hongbo_Yu_Resume.pdf) is the established SWE resume URL.
 
 ## Contact

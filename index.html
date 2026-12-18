@@ -63,169 +63,216 @@
       <a class="brand" href="#top" aria-label="Hongbo Yu, home">HY<span>.</span></a>
       <nav aria-label="Main navigation">
         <a href="#projects">Projects</a>
+        <a href="#collaborations">Collaborations</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
       </nav>
-      <a class="header-resume" href="#resumes">Choose a resume <span aria-hidden="true">↓</span></a>
+      <a class="header-resume" href="./assets/Hongbo_Yu_SWE.pdf" target="_blank" rel="noopener">SWE résumé <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
   <main id="main">
     <section class="hero wrap" id="top" aria-labelledby="name">
       <div class="hero-copy">
-        <p class="availability"><span class="availability-dot" aria-hidden="true"></span>Seeking Summer 2027 internships <span aria-hidden="true">·</span> SWE and Machine Learning Engineering (MLE) <span aria-hidden="true">·</span> Open to relocation</p>
+        <p class="availability"><span class="availability-dot" aria-hidden="true"></span>Open to Summer 2027 internships</p>
         <h1 id="name">Hongbo Yu <span class="aka">(Herbert)</span></h1>
         <p class="hero-role">Backend engineering <span aria-hidden="true">/</span> distributed systems <span aria-hidden="true">/</span> applied AI</p>
-        <p class="hero-intro">At Autoagents, I built agents that resume a ticket after staff step in. At Aqumon, I worked on payments and authentication.</p>
+        <p class="hero-intro">I build systems that can pick up where they left off, from a support ticket waiting for a human to a payment webhook that arrives twice.</p>
         <p class="hero-facts">Rice University M.C.S. <span aria-hidden="true">·</span> Expected Dec 2027 <span aria-hidden="true">·</span> Houston,&nbsp;TX</p>
-        <ul class="social-links" aria-label="Contact and profiles">
+        <ul id="resumes" class="social-links" aria-label="Contact and profiles">
+          <li class="pdf"><a href="./assets/Hongbo_Yu_SWE.pdf" target="_blank" rel="noopener">SWE résumé · PDF <span aria-hidden="true">↗</span></a></li>
           <li><a href="mailto:hy75@rice.edu">Email</a></li>
           <li><a href="https://github.com/G1lollipop" target="_blank" rel="noopener">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/herbert-yu-rice/" target="_blank" rel="noopener">LinkedIn</a></li>
         </ul>
       </div>
 
-      <section class="resume-panel" id="resumes" aria-labelledby="resume-title">
-        <p class="eyebrow">Resume PDFs</p>
-        <h2 id="resume-title">Choose a resume</h2>
-        <div class="resume-options">
-          <a class="resume-option resume-swe" href="./assets/Hongbo_Yu_SWE.pdf" target="_blank" rel="noopener" aria-label="Open the Software Engineering resume PDF in a new tab">
-            <span class="resume-index">01 <span aria-hidden="true">/</span> SWE</span>
-            <strong>Software Engineering</strong>
-            <span class="resume-desc">Backend <span aria-hidden="true">·</span> distributed systems <span aria-hidden="true">·</span> PDF</span>
-            <span class="resume-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="resume-option resume-mle" href="./assets/Hongbo_Yu_MLE.pdf" target="_blank" rel="noopener" aria-label="Open the Machine Learning Engineering resume PDF in a new tab">
-            <span class="resume-index">02 <span aria-hidden="true">/</span> MLE</span>
-            <strong>Machine Learning Engineering</strong>
-            <span class="resume-desc">Applied ML <span aria-hidden="true">·</span> evaluation <span aria-hidden="true">·</span> PDF</span>
-            <span class="resume-arrow" aria-hidden="true">↗</span>
-          </a>
+      <figure class="trace" data-step="0" aria-labelledby="trace-title">
+        <div class="trace-meta"><a href="#atlas">Atlas ↘</a><span>Failure test · Walkthrough</span></div>
+        <h2 id="trace-title">Two attempts, one write.</h2>
+        <svg viewBox="0 0 420 162" role="img" aria-label="A scheduler sends the job to two workers in succession. Both use the same execution key to write to PostgreSQL.">
+          <defs>
+            <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#50746f"/></pattern>
+            <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#a4c6bb"/></marker>
+          </defs>
+          <rect width="420" height="162" rx="9" fill="url(#dots)" opacity=".55"/>
+          <g fill="none" stroke="#a4c6bb" stroke-width="1.7" marker-end="url(#arrow)">
+            <path class="first" d="M97 81H118Q128 81 128 71V46Q128 36 138 36H157"/>
+            <path class="first" d="M259 36H280Q290 36 290 46V58Q290 68 300 68H319"/>
+            <path class="retry" d="M97 81H118Q128 81 128 91V116Q128 126 138 126H157"/>
+            <path class="retry" d="M259 126H280Q290 126 290 116V104Q290 94 300 94H319"/>
+          </g>
+          <g stroke="#88afa5" fill="#234e4c">
+            <rect x="5" y="59" width="92" height="44" rx="8"/>
+            <rect class="worker-a" x="161" y="15" width="98" height="42" rx="8"/>
+            <rect class="worker-b" x="161" y="105" width="98" height="42" rx="8"/>
+            <path d="M324 58V104C324 122 415 122 415 104V58Z"/><ellipse cx="369.5" cy="58" rx="45.5" ry="11"/>
+          </g>
+          <g text-anchor="middle" fill="#fcfff3" font-size="14" font-weight="600">
+            <text x="51" y="86">Scheduler</text><text x="210" y="41">Worker A</text>
+            <text x="210" y="131">Worker B</text><text x="370" y="87">Postgres</text>
+            <text x="370" y="104" fill="#dcefaa" font-size="12">1 write</text>
+            <text x="210" y="85" fill="#dcefaa" font-size="12">Same key</text>
+          </g>
+          <g class="crash"><circle cx="256" cy="16" r="11" fill="#ffb494"/><path d="M252 12L260 20M252 20L260 12" stroke="#542915" stroke-width="2"/></g>
+        </svg>
+        <figcaption aria-live="polite">Worker A commits the database write. The scheduler is still waiting for confirmation.</figcaption>
+        <div class="controls" hidden>
+          <div role="group" aria-label="Walkthrough steps">
+            <button aria-pressed="true">1 · Commit</button>
+            <button aria-pressed="false">2 · Crash</button>
+            <button aria-pressed="false">3 · Retry</button>
+          </div>
+          <button class="advance" aria-label="Next step">→</button>
         </div>
-      </section>
+        <noscript>After A crashes, B retries with the same key. The database keeps one write.</noscript>
+      </figure>
     </section>
 
     <section class="section work-section" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
         <div class="section-heading">
-          <div>
-            <p class="eyebrow">Engineering portfolio</p>
-            <h2 id="projects-title">Selected projects</h2>
+          <div><p class="eyebrow">Systems &amp; machine learning</p><h2 id="projects-title">Selected projects</h2></div>
+          <div class="filters" role="group" aria-label="Filter projects" hidden>
+            <button aria-pressed="true" data-topic="all">All six</button>
+            <button aria-pressed="false" data-topic="systems">Systems</button>
+            <button aria-pressed="false" data-topic="ml">Machine learning</button>
           </div>
-          <p>Benchmarks, failure checks, and evaluations link to their supporting reports.</p>
         </div>
+        <div class="cards">
+          <article class="project" id="fitcore" data-topics="systems ml" aria-labelledby="fitcore-title">
+            <h3 id="fitcore-title">FitCore</h3>
+            <p class="stack">Python · Next.js · PostgreSQL · vLLM</p>
+            <p>I built a meal and workout logger that can turn “two eggs and a 20-minute run” into two entries. A single transaction and a per-user request ID keep retries from counting the same meal twice.</p>
+            <figure class="chart">
+              <figcaption>Estimates within the reference calorie range</figcaption>
+              <div class="bar"><span>Direct prediction</span><b>39.1%</b><i aria-hidden="true" style="--size:39.10%"></i></div>
+              <div class="bar"><span>USDA + Gemma + fallback</span><b>87.2%</b><i aria-hidden="true" style="--size:87.20%"></i></div>
+              <small>156 held-out food phrases · Offline evaluation</small>
+            </figure>
+            <details>
+              <summary>How I chose the production model</summary>
+              <p>I replaced direct prediction with USDA food retrieval. Gemma 4 E4B selects a food and portion, then Python calculates nutrients. Quick Log gives each food eight seconds before trying a validated Gemini fallback.</p>
+            <p>I fine-tuned Gemma 4 E2B and E4B with LoRA. With prompts and retrieval candidates fixed, the tests showed no clear gain. I kept the base E4B model on an NVIDIA L40S. The read-only coach uses FastAPI, BM25 and vector search to cite sources.</p>
+            </details>
+            <div class="links"><a href="https://github.com/G1lollipop/fitcore" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a> <a href="https://fitcore-web-eight.vercel.app/quick-log-demo.html" target="_blank" rel="noopener">Try sample logs <span aria-hidden="true">↗</span></a> <a href="https://github.com/G1lollipop/fitcore/blob/main/nutrition/eval/results/r6-5-test.md" target="_blank" rel="noopener">Evaluation <span aria-hidden="true">↗</span></a> <a href="https://github.com/G1lollipop/fitcore/blob/main/nutrition/eval/results/r7a-controls.md" target="_blank" rel="noopener">LoRA study <span aria-hidden="true">↗</span></a></div>
+          </article>
 
-        <article class="project project-atlas" id="atlas" aria-labelledby="atlas-title">
-          <div class="project-topline">
-            <div>
-              <p class="project-type">Distributed systems</p>
-              <h3 id="atlas-title">Atlas <span>Job scheduler and worker coordination</span></h3>
-            </div>
-            <p class="project-date">Sep–Nov 2026</p>
-          </div>
-          <p class="project-summary">I extended a Go scheduler based on Taskflow to reserve CPU, memory and GPU resources in PostgreSQL before assigning each job.</p>
-          <dl class="metric-grid">
-            <div class="metric">
-              <dt>Measured throughput</dt>
-              <dd><span class="metric-value">25 <span aria-hidden="true">→</span> 97 jobs/s</span><span class="metric-note">Simulated tasks with 1 to 16 workers, one axis of a 9,000-job benchmark matrix.</span></dd>
-            </div>
-            <div class="metric">
-              <dt>Fault checks</dt>
-              <dd><span class="metric-value">41 checks passed</span><span class="metric-note">Across seven injected failures, including a retry after a crash that left one protected write.</span></dd>
-            </div>
-          </dl>
-          <p class="reliability-note"><strong>Execution model</strong> Delivery is at least once, with idempotent effects keyed to a stable execution ID.</p>
-          <p class="simulation-note">On simulated periodic CPU traffic, forecasting cut queued job-minutes by 95.5% versus queue-triggered scaling at equal worker-minutes.</p>
-          <nav class="project-links" aria-label="Atlas resources">
-            <a href="https://github.com/G1lollipop/atlas" target="_blank" rel="noopener">Code and attribution</a>
-            <a href="https://github.com/G1lollipop/atlas/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener">Benchmark report</a>
-            <a href="https://github.com/G1lollipop/atlas/blob/main/docs/CHAOS.md" target="_blank" rel="noopener">Failure checks</a>
-            <a href="https://github.com/G1lollipop/atlas-predictive-autoscaler" target="_blank" rel="noopener">CPU autoscaler simulation</a>
-          </nav>
-        </article>
+          <article class="project" id="atlas" data-topics="systems" aria-labelledby="atlas-title">
+            <h3 id="atlas-title">Atlas</h3>
+            <p class="stack">Go · PostgreSQL · Redis · Kubernetes</p>
+            <p>I extended a distributed scheduler to reserve CPU, memory, GPUs and VRAM in one transaction. When 32 workers raced to claim a job, only one received the assignment.</p>
+            <figure class="chart">
+              <figcaption>Median job throughput</figcaption>
+              <div class="bar"><span>1 worker</span><b>25 jobs/s</b><i aria-hidden="true" style="--size:25.00%"></i></div>
+              <div class="bar"><span>16 workers</span><b>97 jobs/s</b><i aria-hidden="true" style="--size:97.00%"></i></div>
+              <small>Local benchmark · 300 jobs per trial</small>
+            </figure>
+            <details>
+              <summary>How Atlas handles a crash after commit</summary>
+              <p>A worker can die after a successful write but before the scheduler receives confirmation. I tested this by killing the worker, waiting for lease recovery and retrying with the same execution key. The database recorded one protected write across two attempts. External services need their own idempotency checks.</p>
+            <p>I also investigated why scaling slowed. At eight workers, shortening the polling interval from 100 ms to 20 ms raised median throughput 14%, while a larger share of database samples showed lock waits.</p>
+            </details>
+            <div class="links"><a href="https://github.com/G1lollipop/atlas" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a> <a href="https://github.com/G1lollipop/atlas/blob/main/docs/CHAOS.md" target="_blank" rel="noopener">Fault tests <span aria-hidden="true">↗</span></a> <a href="https://github.com/G1lollipop/atlas/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener">Benchmarks <span aria-hidden="true">↗</span></a> <a href="https://github.com/G1lollipop/atlas/blob/main/docs/PROVENANCE.md" target="_blank" rel="noopener">Origins <span aria-hidden="true">↗</span></a></div>
+          </article>
 
-        <article class="project project-fitcore" id="fitcore" aria-labelledby="fitcore-title">
-          <div class="project-topline">
-            <div>
-              <p class="project-type">Applied AI <span aria-hidden="true">/</span> product engineering</p>
-              <h3 id="fitcore-title">FitCore <span>Nutrition tracking and AI coaching</span></h3>
-            </div>
-            <p class="project-date">Jan–Dec 2026</p>
-          </div>
-          <p class="project-summary">A deployed nutrition logging product with USDA-grounded food selection and a separate read-only coach that answers with cited sources.</p>
-          <div class="fitcore-result" aria-label="Offline nutrition estimate comparison">
-            <p class="result-label">Offline comparison <span aria-hidden="true">·</span> two complete pipelines</p>
-            <p class="result-number">39.1% <span aria-hidden="true">→</span> 87.2%</p>
-            <p class="result-detail">Estimates within the reference calorie range across 156 held-out food phrases. The v2 pipeline included Gemini fallback.</p>
-          </div>
-          <p class="evidence-limit">This end-to-end comparison changes both the model and the computation, so it does not isolate a single component.</p>
-          <p class="project-detail">The v2 path retrieves USDA candidates with BM25 and dense search, uses untuned Gemma 4 E4B for food and portion selection, then calculates nutrients in Python. A controlled LoRA-versus-untuned comparison on 138 reused development examples could not confirm a gain.</p>
-          <p class="project-detail">The online demo runs fixed examples and keeps changes in memory. The coaching service retrieves evidence and returns cited answers.</p>
-          <nav class="project-links" aria-label="FitCore resources">
-            <a href="https://github.com/G1lollipop/fitcore" target="_blank" rel="noopener">Code</a>
-            <a href="https://github.com/G1lollipop/fitcore/blob/main/nutrition/eval/results/r6-5-test.md" target="_blank" rel="noopener">Evaluation report</a>
-            <a href="https://fitcore-web-eight.vercel.app/quick-log-demo.html" target="_blank" rel="noopener">Fixed-example demo</a>
-            <a href="https://github.com/G1lollipop/fitcore/blob/main/rag/README.md" target="_blank" rel="noopener">Coach retrieval service</a>
-          </nav>
-        </article>
+          <article class="project" id="post-training" data-topics="ml" aria-labelledby="post-training-title">
+            <h3 id="post-training-title">LLM Post-Training Lab</h3>
+            <p class="stack">Python · PyTorch · Qwen3.5-0.8B</p>
+            <p>I study how supervised fine-tuning, preference optimization and reinforcement learning affect math reasoning. My local workflow saves training checkpoints and tracks both correct answers and generation length.</p>
+            <figure class="chart">
+              <figcaption>Math problems solved</figcaption>
+              <div class="bar"><span>Base model</span><b>66 / 192</b><i aria-hidden="true" style="--size:34.38%"></i></div>
+              <div class="bar"><span>Supervised fine-tuning</span><b>86 / 192</b><i aria-hidden="true" style="--size:44.79%"></i></div>
+              <div class="bar"><span>64 GRPO updates</span><b>93 / 192</b><i aria-hidden="true" style="--size:48.44%"></i></div>
+              <small>192 GSM8K development questions · One GRPO run</small>
+            </figure>
+            <details>
+              <summary>What the seven extra answers hide</summary>
+              <p>Compared with the supervised checkpoint, the GRPO run solved 17 previously missed problems but lost 10 answers it had gotten right. I treat those seven additional correct answers as a reason to repeat the experiment under a matched generation budget. The official test split remains untouched.</p>
+            </details>
+            <div class="links"><a href="https://github.com/G1lollipop/LLM-Post-Training-Lab" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a> <a href="https://github.com/G1lollipop/LLM-Post-Training-Lab/blob/main/OVERNIGHT.md" target="_blank" rel="noopener">Experiment report <span aria-hidden="true">↗</span></a> <a href="https://github.com/G1lollipop/LLM-Post-Training-Lab/blob/main/night_results.json" target="_blank" rel="noopener">Run metrics <span aria-hidden="true">↗</span></a></div>
+          </article>
 
-        <article class="project project-fraud" id="fraud-risk-scoring" aria-labelledby="fraud-title">
-          <div class="project-topline">
-            <div>
-              <p class="project-type">Applied ML <span aria-hidden="true">/</span> risk ranking</p>
-              <h3 id="fraud-title">Fraud Risk Scoring <span>Daily card-review ranking</span></h3>
-            </div>
-          </div>
-          <p class="project-summary">A temporal evaluation over 267,908 simulated transactions, split into two forward 14-day windows with a seven-day label delay.</p>
-          <dl class="metric-grid">
-            <div class="metric">
-              <dt>Fraud-positive card-days</dt>
-              <dd><span class="metric-value">368 vs 144</span><span class="metric-note">Across the same 2,800 review slots.</span></dd>
-            </div>
-            <div class="metric">
-              <dt>Precision@100</dt>
-              <dd><span class="metric-value">+8.00 pp</span><span class="metric-note">13.14% vs 5.14% in the forward evaluation.</span></dd>
-            </div>
-          </dl>
-          <p class="project-detail">Gradient boosting with terminal history was compared with logistic regression using card-spending history. Both the feature set and estimator changed, so the result does not isolate a model-only effect.</p>
-          <nav class="project-links" aria-label="Fraud Risk Scoring resources">
-            <a href="https://github.com/G1lollipop/fraud-risk-scoring/blob/bcd6c36973b4778634a06e160d8c0d994255aa33/fraudrisk/core.py" target="_blank" rel="noopener">Features and label timing</a>
-            <a href="https://github.com/G1lollipop/fraud-risk-scoring/blob/bcd6c36973b4778634a06e160d8c0d994255aa33/results/forward_v1/final/summary.json" target="_blank" rel="noopener">Forward evaluation</a>
-            <a href="https://github.com/G1lollipop/fraud-risk-scoring/blob/bcd6c36973b4778634a06e160d8c0d994255aa33/results/forward_v1/final/daily_metrics.csv" target="_blank" rel="noopener">Daily review counts</a>
-          </nav>
-        </article>
+          <article class="project" id="fraud-risk-scoring" data-topics="ml" aria-labelledby="fraud-risk-scoring-title">
+            <h3 id="fraud-risk-scoring-title">Fraud Risk Scoring</h3>
+            <p class="stack">Python · scikit-learn · pandas</p>
+            <p>An analyst can review 100 cards a day, and fraud reports arrive a week late. I built a daily ranking pipeline that uses only the labels available at each cutoff and waits for later reports to evaluate the queue.</p>
+            <figure class="chart">
+              <figcaption>Precision at 100 cards per day</figcaption>
+              <div class="bar"><span>Logistic regression</span><b>5.14%</b><i aria-hidden="true" style="--size:34.27%"></i></div>
+              <div class="bar"><span>Boosting + terminal history</span><b>13.14%</b><i aria-hidden="true" style="--size:87.60%"></i></div>
+              <small>28 simulated days · 2,800 review slots</small>
+            </figure>
+            <details>
+              <summary>How I tested the review queue</summary>
+              <p>I replayed 267,908 simulated transactions in two consecutive 14-day windows. The highest-scoring eligible transaction represented each card. Adding terminal history and switching to gradient boosting increased fraud-positive card-days found from 144 to 368. A card can count again if fraud occurs on a different day.</p>
+            </details>
+            <div class="links"><a href="https://github.com/G1lollipop/fraud-risk-scoring" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a> <a href="https://github.com/G1lollipop/fraud-risk-scoring/blob/main/fraudrisk/core.py" target="_blank" rel="noopener">Features <span aria-hidden="true">↗</span></a> <a href="https://github.com/G1lollipop/fraud-risk-scoring/blob/main/results/forward_v1/final/daily_metrics.csv" target="_blank" rel="noopener">Daily counts <span aria-hidden="true">↗</span></a></div>
+          </article>
 
-        <article class="project project-lsm" id="lsm-kv" aria-labelledby="lsm-title">
-          <div class="project-topline">
-            <div>
-              <p class="project-type">Storage systems</p>
-              <h3 id="lsm-title">LSM-KV <span>Crash-safe key-value storage engine</span></h3>
-            </div>
-            <p class="project-date">Dec 2026–Present</p>
-          </div>
-          <p class="project-summary">A C++20 storage engine with a write-ahead log, SSTables, a manifest, and compaction.</p>
-          <dl class="metric-grid">
-            <div class="metric">
-              <dt>Recovery and integrity</dt>
-              <dd><span class="metric-value">12 scenarios</span><span class="metric-note">Includes forced exits during flush and compaction.</span></dd>
-            </div>
-            <div class="metric">
-              <dt>Missing-key lookup reads</dt>
-              <dd><span class="metric-value">9.9 <span aria-hidden="true">→</span> 0.08</span><span class="metric-note">Measured block reads per lookup after adding Bloom filters.</span></dd>
-            </div>
-          </dl>
-          <p class="project-detail">Recovery replays complete log records and trims a partial final record. Benchmark results include raw CSV and latency percentiles.</p>
-          <nav class="project-links" aria-label="LSM-KV resources">
-            <a href="https://github.com/G1lollipop/lsm-kv" target="_blank" rel="noopener">Code</a>
-            <a href="https://github.com/G1lollipop/lsm-kv/blob/main/bench/results/docker-20261202-141017-403/summary.md" target="_blank" rel="noopener">Benchmark results</a>
-          </nav>
-        </article>
+          <article class="project" id="autoscaler" data-topics="systems ml" aria-labelledby="autoscaler-title">
+            <h3 id="autoscaler-title">Atlas Predictive Autoscaler</h3>
+            <p class="stack">Python · NumPy · Kubernetes</p>
+            <p>I trained ridge regression models to predict job arrivals three minutes ahead. I wanted to see whether starting workers before a predictable burst could reduce waiting time on a fixed budget.</p>
+            <figure class="chart">
+              <figcaption>Time spent in the CPU queue</figcaption>
+              <div class="bar"><span>Queue trigger</span><b>91,276</b><i aria-hidden="true" style="--size:91.28%"></i></div>
+              <div class="bar"><span>Predictive scaling</span><b>4,092</b><i aria-hidden="true" style="--size:4.09%"></i></div>
+              <small>Simulated periodic CPU traffic · Job-minutes</small>
+            </figure>
+            <details>
+              <summary>Where forecasting helped and where it hurt</summary>
+              <p>Both policies had the same worker-minutes within each pool. Forecasting cut queued job-minutes by 95.5% on periodic CPU traffic. In the tighter GPU pool, the same strategy increased backlog by 55.8%. An early allocation can leave too little capacity for a later burst, so I evaluate the scaling policy alongside the forecast.</p>
+            </details>
+            <div class="links"><a href="https://github.com/G1lollipop/atlas-predictive-autoscaler" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a> <a href="https://github.com/G1lollipop/atlas-predictive-autoscaler/blob/main/atlas_scaler/cpu-results.json" target="_blank" rel="noopener">CPU results <span aria-hidden="true">↗</span></a> <a href="https://github.com/G1lollipop/atlas-predictive-autoscaler/blob/main/atlas_scaler/gpu-results.json" target="_blank" rel="noopener">GPU results <span aria-hidden="true">↗</span></a></div>
+          </article>
 
-        <aside class="more-work" aria-labelledby="more-title">
-          <h3 id="more-title">More work</h3>
-          <p><a href="https://github.com/confident-ai/deepeval/pull/3478" target="_blank" rel="noopener">Submitted a DeepEval pull request</a> to preserve voice data when exporting conversation datasets.</p>
-        </aside>
+          <article class="project" id="lsm-kv" data-topics="systems" aria-labelledby="lsm-kv-title">
+            <h3 id="lsm-kv-title">LSM-KV</h3>
+            <p class="stack">C++20 · CMake · Linux</p>
+            <p>I built an embedded LSM-tree key-value store to explore how an acknowledged write survives a crash. I tested 12 recovery and integrity scenarios, including forced exits during flush and compaction.</p>
+            <figure class="chart">
+              <figcaption>Data-block reads per missing key</figcaption>
+              <div class="bar"><span>Without Bloom filters</span><b>9.90</b><i aria-hidden="true" style="--size:99.00%"></i></div>
+              <div class="bar"><span>With Bloom filters</span><b>0.08</b><i aria-hidden="true" style="--size:0.80%"></i></div>
+              <small>In-range misses · Median of five local runs</small>
+            </figure>
+            <details>
+              <summary>What happens during reads and recovery</summary>
+              <p>Writes go to a synced log and an in-memory table. A manifest tracks which sorted files belong to the database. On reads, Bloom filters help skip files that cannot contain a key.</p>
+            <p>I isolated the effect of compaction by turning off Bloom filters. Merging ten tables into one reduced data-block reads from 7.79 to 1.00 per lookup on a mix of hits and misses.</p>
+            </details>
+            <div class="links"><a href="https://github.com/G1lollipop/lsm-kv" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a> <a href="https://github.com/G1lollipop/lsm-kv/blob/main/tests/recovery.py" target="_blank" rel="noopener">Recovery tests <span aria-hidden="true">↗</span></a> <a href="https://github.com/G1lollipop/lsm-kv/blob/main/bench/results/docker-20261202-141017-403/summary.md" target="_blank" rel="noopener">Benchmarks <span aria-hidden="true">↗</span></a></div>
+          </article>
+        </div>
       </div>
+    </section>
+
+    <section class="section wrap" id="collaborations" aria-labelledby="team-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Collaboration</p><h2 id="team-title">Team projects &amp; open source</h2></div>
+      </div>
+      <div class="collabs">
+        <article>
+          <h3>NOVA-MAT</h3>
+          <p>In a 24-hour hackathon, our team built a prototype in which agents propose materials-screening experiments, challenge the evidence and choose a follow-up. I checked the agents' claims against saved results and built an interactive replay of a completed run. Visitors can pause at each decision, compare the alternatives and see how the findings change between discovery and holdout data.</p>
+          <div class="links"><a href="https://github.com/number8868/agentic-scientific-discovery" target="_blank" rel="noopener">Team repository ↗</a> <a href="https://github.com/number8868/agentic-scientific-discovery/pull/27" target="_blank" rel="noopener">My interactive replay ↗</a> <a href="https://github.com/number8868/agentic-scientific-discovery/pull/15" target="_blank" rel="noopener">Evidence review ↗</a></div>
+        </article>
+        <article>
+          <h3>Blur pooling and image stability</h3>
+          <p>I led evaluation for a Rice University study of how a small image shift affects a CIFAR-10 classifier. I paired training runs by seed and checked how the shift direction and border padding affected predictions.</p>
+          <p>For models already trained on shifted images, blur pooling reduced the prediction flip rate from <strong>15.68% to 10.04%</strong> at one pixel, with little change in accuracy. The benefit disappeared at four pixels.</p>
+          <div class="links">
+            <a href="https://github.com/Zifeng-Zhou/BlurPooling-Shift-Invariance">Team repository ↗</a>
+            <a href="https://github.com/Zifeng-Zhou/BlurPooling-Shift-Invariance/blob/main/report/paper.tex">Paper ↗</a>
+            <a href="https://github.com/Zifeng-Zhou/BlurPooling-Shift-Invariance/pull/1">My contribution ↗</a>
+          </div>
+        </article>
+        <article><h3><a href="https://github.com/confident-ai/deepeval/pull/3478" target="_blank" rel="noopener">DeepEval · PR #3478 <span aria-hidden="true">↗</span></a></h3><p>I submitted a patch to preserve voice evaluation data lost when exporting and reloading conversation datasets. I added regression tests for JSON, JSONL and CSV, including cases where zero latency and a false interruption flag need to survive serialization.</p></article>
+        <article><h3><a href="https://github.com/BerriAI/litellm/pull/47053" target="_blank" rel="noopener">LiteLLM · PR #47053 <span aria-hidden="true">↗</span></a></h3><p>I proposed a change to help administrators diagnose spend-permission errors. The patch checks decoded permission names and returns an explanatory HTTP 403 when a feature requires an enterprise license. The proposal was closed without merging.</p></article>
+      </div>
+      <div class="links"><a href="https://github.com/G1lollipop/comp576-assignment0" target="_blank" rel="noopener">Rice COMP 576 coursework <span aria-hidden="true">↗</span></a> <a href="https://github.com/G1lollipop/G1lollipop.github.io" target="_blank" rel="noopener">Portfolio source <span aria-hidden="true">↗</span></a></div>
     </section>
 
     <section class="section experience-section" id="experience" aria-labelledby="experience-title">
@@ -246,13 +293,11 @@
             </div>
             <p class="job-meta">Mar–Jul 2026 <span aria-hidden="true">·</span> Beijing, China</p>
           </div>
-          <p class="job-context">Built LLM agent workflows for ticket resolution, with staff handoff when information was missing.</p>
-          <ul class="job-points">
-            <li>Refactored ticket processing into a LangGraph workflow handling <strong>300 tickets a day</strong> across 8 categories. Tickets resolved without human help rose from <strong>35% to 75%</strong>.</li>
-            <li>Added Redis workflow checkpoints so staff could provide missing information and resume at the interrupted step, saving <strong>5 minutes per interrupted ticket</strong>.</li>
-            <li>Reduced invalid LLM outputs from <strong>11% to 2%</strong> on a 300-case test set with Pydantic validation and targeted retries. LangSmith traces helped locate failing steps, and tool access was restricted by workflow node.</li>
-            <li>Reduced tokens per ticket by <strong>30%</strong> and latency from <strong>9 seconds to 6 seconds</strong> by tightening prompts and removing redundant LLM calls.</li>
-          </ul>
+          <div class="job-copy">
+            <p>I worked on a support workflow that handled about 300 tickets a day across eight categories. Some tickets needed a staff member to fill in missing information. Restarting the workflow meant repeating work that had already succeeded. I stored checkpoints in Redis so staff could supply the missing details and resume at the interrupted step, saving about <strong>five minutes per interrupted ticket</strong>.</p>
+            <p>I used LangSmith traces to locate steps where the model returned invalid output. I added Pydantic checks and targeted retries, and limited which tools each step could call. On a 300-case evaluation, invalid outputs fell from <strong>11% to 2%</strong>. Shorter prompts and fewer redundant calls also cut token use per ticket by 30% and latency from nine seconds to six.</p>
+            <p>Across the redesigned workflow, the share of tickets resolved without staff intervention rose from <strong>35% to 75%</strong>.</p>
+          </div>
           <ul class="tags" aria-label="Autoagents technologies">
             <li>Python</li><li>LangGraph</li><li>LangSmith</li><li>Redis</li><li>Pydantic</li>
           </ul>
@@ -266,12 +311,11 @@
             </div>
             <p class="job-meta">Mar–Jul 2025 <span aria-hidden="true">·</span> Shenzhen, China</p>
           </div>
-          <p class="job-context">Backend services for payments, sign-in, and traffic control on a product with 10,000+ users.</p>
-          <ul class="job-points">
-            <li>Engineered Stripe webhook processing with persisted events and RocketMQ to decouple ingestion from downstream work. Redis idempotency keys, unique constraints, and order-state checks blocked duplicate updates.</li>
-            <li>Implemented dual-token JWT authentication, device binding, and one active session per account. Redis validated access tokens without database lookups.</li>
-            <li>Raised sustained throughput from <strong>300 to 500 requests per second</strong> on Amazon EKS with Kubernetes HPA scaling from 2 to 4 pods and leaky-bucket rate limiting for bursts.</li>
-          </ul>
+          <div class="job-copy">
+            <p>I worked on payments and authentication. For Stripe webhooks, I saved incoming events before dispatching them through RocketMQ so the receiving service could hand off downstream processing. I combined Redis idempotency keys, database uniqueness constraints and order-state checks to prevent repeated deliveries from applying the same payment update twice.</p>
+            <p>For a service with more than 10,000 users, I implemented device binding and a single active session per account using a dual-token JWT flow. This stopped sharing across <strong>500+ accounts</strong>. Redis handled access-token checks without a database lookup on each request.</p>
+            <p>I also worked on handling traffic bursts. On Amazon EKS, I combined leaky-bucket rate limiting with Kubernetes autoscaling from two to four pods. Sustained throughput rose from <strong>300 to 500 requests per second</strong>.</p>
+          </div>
           <ul class="tags" aria-label="Aqumon technologies">
             <li>Java</li><li>Spring Boot</li><li>Redis</li><li>RocketMQ</li><li>JWT</li><li>Kubernetes</li><li>AWS EKS</li>
           </ul>
@@ -286,9 +330,9 @@
           <h2 id="skills-title">Skills</h2>
           <dl class="skills-list">
             <div><dt>Languages</dt><dd>Python, Java, Go, C++, SQL, TypeScript</dd></div>
-            <div><dt>Backend</dt><dd>Spring Boot, FastAPI, React, Next.js</dd></div>
-            <div><dt>Data and infrastructure</dt><dd>PostgreSQL, MySQL, Redis, RocketMQ, Supabase, AWS, Docker, Kubernetes, Prometheus, Linux, CMake</dd></div>
-            <div><dt>AI and retrieval</dt><dd>Gemini, Gemma, vLLM, PyTorch, LangGraph, LangSmith, RAG, LoRA/SFT, pgvector, scikit-learn</dd></div>
+            <div><dt>Web frameworks</dt><dd>Spring Boot, FastAPI, React, Next.js</dd></div>
+            <div><dt>Data and infrastructure</dt><dd>PostgreSQL, MySQL, Redis, RocketMQ, Supabase, AWS, Docker, Kubernetes, OpenTelemetry, Prometheus, Linux, CMake</dd></div>
+            <div><dt>AI and retrieval</dt><dd>Gemini, Gemma, vLLM, PyTorch, LangGraph, LangSmith, RAG, LoRA, SFT, DPO, GRPO, pgvector, scikit-learn</dd></div>
           </dl>
         </div>
         <div id="education" aria-labelledby="education-title">
@@ -326,5 +370,6 @@
     <p>© 2026 Hongbo Yu <span aria-hidden="true">·</span> Updated December 2026</p>
     <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </footer>
+  <script src="./portfolio.js"></script>
 </body>
 </html>
