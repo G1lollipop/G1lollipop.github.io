@@ -14,8 +14,8 @@ One page with three projects ([LLM Post-Training Lab](https://github.com/G1lolli
 
 ## Résumé
 
-- [Software engineering résumé](https://g1lollipop.github.io/assets/Hongbo_Yu_SWE.pdf)
-- [Hongbo_Yu_Resume.pdf](https://g1lollipop.github.io/assets/Hongbo_Yu_Resume.pdf) is the older address of the same file.
+- [Résumé](https://g1lollipop.github.io/assets/Hongbo_Yu_Resume.pdf)
+- [Hongbo_Yu_SWE.pdf](https://g1lollipop.github.io/assets/Hongbo_Yu_SWE.pdf) is a second address of the same file.
 
 ## Contact
 
