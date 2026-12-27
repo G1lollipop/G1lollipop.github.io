@@ -6,8 +6,8 @@
   <title>Hongbo Yu | LLM post-training, RAG and agents</title>
   <meta name="description" content="Hongbo Yu (Herbert) post-trains small language models and builds RAG and agent features. Rice University MCS student seeking Summer 2027 internships in AI, machine learning and software engineering.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#b8f5d0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#10291c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://g1lollipop.github.io/">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="profile">
@@ -17,9 +17,9 @@
   <meta property="og:image" content="https://g1lollipop.github.io/assets/social-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Hongbo Yu. Qwen3.5-0.8B on the GSM8K test: 32.3% at the start, 43.8% after SFT, 50.2% after GRPO.">
+  <meta property="og:image:alt" content="Hongbo Yu, still training. A falling loss curve from Shenzhen University through two internships to Rice University.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="./assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/plex-sans-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script type="application/ld+json">
   {
@@ -69,204 +69,149 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="Hongbo Yu, home">Hongbo Yu</a>
+      <a class="brand" href="#top">Hongbo Yu</a>
       <nav aria-label="Main navigation">
-        <a href="#experience">Internships</a>
         <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
+        <a href="#experience">Internships</a>
+        <a href="#skills">Stack</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="header-resume" href="./assets/Hongbo_Yu_SWE.pdf" target="_blank" rel="noopener">Résumé</a>
     </div>
+    <div class="progress" aria-hidden="true"></div>
   </header>
 
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="name">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1 id="name">Hongbo Yu <span class="aka">(Herbert)</span></h1>
-          <p class="hero-intro">I post-train small language models, build RAG and agent features, and measure what helped.</p>
-          <p class="hero-facts">Master of Computer Science student at Rice University in Houston, graduating in December 2027. I’m looking for <strong>Summer 2027 internships in AI, machine learning and software engineering</strong> in the US, and I’m open to relocation.</p>
-          <ul id="resumes" class="social-links" aria-label="Contact and profiles">
-            <li><a class="button" href="./assets/Hongbo_Yu_SWE.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></li>
+    <section class="hero wrap" id="top" aria-labelledby="name">
+      <div class="hero-top">
+        <div>
+          <h1 id="name">Hongbo Yu</h1>
+          <p class="tagline">Herbert for short. Still training.</p>
+        </div>
+        <div class="about">
+          <p class="intro">I post-train small language models, build RAG and agent features, and measure what helped.</p>
+          <p class="seeking">Looking for a <strong>Summer 2027 internship in AI, machine learning or software engineering</strong> in the US. Open to relocation.</p>
+          <ul class="buttons" aria-label="Contact and profiles">
+            <li><a class="button" href="./assets/Hongbo_Yu_Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
             <li><a href="mailto:hy75@rice.edu">Email</a></li>
             <li><a href="https://github.com/G1lollipop" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/herbert-yu-rice/" target="_blank" rel="noopener">LinkedIn</a></li>
           </ul>
         </div>
-
-        <figure class="stepper gains" data-step="2" aria-labelledby="gains-title">
-          <h2 id="gains-title">Teaching a small model grade-school math</h2>
-          <p class="gains-sub">Accuracy on the official GSM8K test, Qwen3.5-0.8B</p>
-          <div class="columns" role="group" aria-label="Training stages">
-            <button type="button" aria-pressed="false" data-text="The released model answers 32.3% of the 1,319 test questions correctly before I train it.">
-              <span class="column" style="--p:0.643"><b>32.3%</b></span><span class="stage">Start</span>
-            </button>
-            <button type="button" aria-pressed="false" data-text="SFT, supervised fine-tuning on 3,000 worked solutions, brings the model to 43.8%.">
-              <span class="column" style="--p:0.873"><b>43.8%</b></span><span class="stage">After SFT</span>
-            </button>
-            <button type="button" aria-pressed="true" data-text="GRPO, 64 updates of reinforcement learning, adds 6.3 points over SFT. 50.2% is the mean of five runs, which scored 49.1% to 52.2%.">
-              <span class="column" style="--p:1"><b>50.2%</b></span><span class="stage">After GRPO</span>
-            </button>
-          </div>
-          <figcaption aria-live="polite">GRPO, 64 updates of reinforcement learning, adds 6.3 points over SFT. 50.2% is the mean of five runs, which scored 49.1% to 52.2%.</figcaption>
-          <a class="more" href="#post-training">How I trained and tested it</a>
-        </figure>
       </div>
+      <figure class="career" aria-label="My path so far, drawn as a loss curve">
+        <p class="axis">loss: things I don’t know yet</p>
+        <div class="paper curve">
+          <svg class="wide" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="next" d="M741.7 336.5Q844.7 369.4 947.7 364.4"/><path class="line" d="M28.5 15.5L35.8 60.8L43.1 44.1L50.3 49.2L57.6 77.3L64.9 77.3L72.2 77L79.4 100.4L86.7 107.5L94 106.3L101.3 118.3L108.6 122.9L115.8 135.9L123.1 121L130.4 131.8L137.7 149.7L144.9 155L152.2 137.6L159.5 165.3L166.8 162.9L174 183.8L181.3 184.6L188.6 166.1L195.9 184.1L203.2 202.4L210.4 198.9L217.7 201.7L225 203.7L232.3 218.6L239.5 222.3L246.8 209L254.1 211.7L261.4 231.1L268.6 218.9L275.9 216.9L283.2 224.8L290.5 232.1L297.8 231.3L305 253.6L312.3 245.3L319.6 253.2L326.9 260.3L334.1 239.6L341.4 248.5L348.7 259.3L356 260.4L363.2 260.5L370.5 256.8L377.8 278.5L385.1 257.9L392.4 268.5L399.6 270.2L406.9 280.6L414.2 289.3L421.5 280.8L428.7 274L436 282L443.3 280.9L450.6 284.7L457.8 287.9L465.1 287.5L472.4 293.8L479.7 297.4L487 290.2L494.2 307L501.5 298.4L508.8 308.8L516.1 305.1L523.3 306.5L530.6 305.2L537.9 306.3L545.2 311.4L552.5 317.7L559.7 307.8L567 315.2L574.3 307.3L581.6 315L588.8 311.5L596.1 312.3L603.4 314.4L610.7 322.8L617.9 325.2L625.2 312.5L632.5 325.8L639.8 313.9L647.1 320.4L654.3 317.1L661.6 316.8L668.9 332.4L676.2 320.8L683.4 328.1L690.7 321.3L698 326.8L705.3 329.5L712.5 323.6L719.8 335.4L727.1 335.4L734.4 336L741.7 336.5"/></svg>
+          <svg class="narrow" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="next" d="M715 339.9Q824.7 369.7 934.3 364.7"/><path class="line" d="M45.5 2.6L55.9 54.9L66.4 42.2L76.8 51.9L87.3 85.1L97.8 88.9L108.2 92.2L118.7 119.4L129.1 129.8L139.6 131.5L150.1 146.3L160.5 153.5L171 168.7L181.5 156.2L191.9 169L202.4 188.5L212.8 195.4L223.3 180.2L233.8 208.5L244.2 207.6L254.7 228.8L265.2 230.8L275.6 214.4L286.1 232.3L296.5 250.3L307 247.9L317.5 251.2L327.9 253.7L338.4 267.9L348.8 271.8L359.3 260.4L369.8 263.3L380.2 280.9L390.7 270.6L401.2 269.3L411.6 276.5L422.1 283L432.5 282.7L443 301.6L453.5 294.8L463.9 301.5L474.4 307.4L484.8 290.8L495.3 298.2L505.8 306.8L516.2 307.8L526.7 308L537.2 305.2L547.6 321.8L558.1 306.4L568.5 314.3L579 315.6L589.5 323.2L599.9 329.3L610.4 323.3L620.9 318.7L631.3 324.2L641.8 323.5L652.2 326.1L662.7 328.2L673.2 328L683.6 332L694.1 334.2L704.5 329.9L715 339.9"/></svg>
+          <a class="pt p1" href="#education" style="--x:15.2%;--y:34.4%;--nx:13.6%;--ny:32.9%"><span class="lab"><b>Shenzhen University</b><span class="full">B.E., 2021–25</span><span class="short">B.E., 2021–25</span></span></a>
+          <a class="pt p2" href="#aqumon" style="--x:34.2%;--y:64.8%;--nx:37.4%;--ny:70.2%"><span class="lab"><b>Aqumon</b><span class="full">backend intern, 2025</span><span class="short">backend, 2025</span></span></a>
+          <a class="pt p3" href="#autoagents" style="--x:56.5%;--y:78.8%;--nx:50%;--ny:76.7%"><span class="lab"><b>Autoagents</b><span class="full">agent intern, 2026</span><span class="short">agents, 2026</span></span></a>
+          <a class="pt p4 now" href="#education" style="--x:74.3%;--y:84.3%;--nx:71.7%;--ny:83.7%"><span class="lab"><b>Rice University</b><span class="full">M.C.S., now</span><span class="short">M.C.S., now</span></span></a>
+          <span class="pt end" style="--x:94.8%;--y:91.1%;--nx:93.4%;--ny:91.2%"><span class="lab"><b>Dec 2027</b></span></span>
+        </div>
+        <p class="axis right">training steps (sketch, not to scale)</p>
+      </figure>
     </section>
 
-    <section class="focus" aria-label="What I work on">
-      <ul class="wrap">
-        <li><h2>Post-training</h2><p>SFT, DPO and GRPO in <a href="#post-training">LLM Post-Training Lab</a></p></li>
-        <li><h2>RAG and fine-tuning</h2><p>Hybrid search and LoRA in <a href="#fitcore">FitCore</a></p></li>
-        <li><h2>Agents</h2><p>LangGraph and tool use at <a href="#autoagents">Autoagents</a> and in <a href="#fitcore">FitCore</a></p></li>
-        <li><h2>GPU scheduling</h2><p>Placement and forecasting in <a href="#atlas">Atlas</a> and its <a href="#autoscaler">autoscaler</a></p></li>
-      </ul>
-    </section>
-
-    <section class="section wrap" id="experience" aria-labelledby="experience-title">
-      <h2 class="section-title" id="experience-title">Internships</h2>
-
-      <article class="job" id="autoagents" aria-labelledby="autoagents-title">
-        <div class="job-heading">
-          <h3 id="autoagents-title">Autoagents</h3>
-          <p class="role">Agent development intern</p>
-          <p class="meta">March–July 2026<br>Beijing, China</p>
-          <p class="stack">Python, LangGraph, LangSmith, Redis, Pydantic</p>
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <div class="head"><h2 id="projects-title">Projects</h2><p>Open any row for the full story.</p></div>
+      <details class="row" id="post-training">
+        <summary>
+          <span class="who"><h3>LLM Post-Training Lab</h3><span class="when">Nov 2026 – now</span><span class="running">running</span></span>
+          <span class="what"><span class="desc">I train small Qwen models with loops I wrote myself. Next up: an agent that queries real databases.</span><span class="tech">PyTorch, SFT, DPO, GRPO, LoRA</span></span>
+          <span class="result"><svg viewBox="0 0 64 52" aria-hidden="true"><path class="base" d="M2 50H62"/><path class="rise" d="M8 21.5L54 8.0"/><circle class="from" cx="8" cy="21.5" r="4.5"/><circle class="to" cx="54" cy="8.0" r="6"/></svg><span><b>50.2%</b> <span class="cap">on the GSM8K test, from 32.3%</span></span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="more">
+<dl class="story"><div><dt>The question</dt><dd>Small models get a lot of grade-school math wrong. Which training methods really help, and by how much?</dd></div><div><dt>What I built</dt><dd>My own training loops for SFT, DPO and GRPO in PyTorch, with no trainer library. Long runs can stop and pick up where they left off.</dd></div><div><dt>How I tested</dt><dd>I wrote the plan down first and trained GRPO five times. Then I used the official 1,319-question test once.</dd></div></dl>
+<div class="charts">
+  <figure aria-labelledby="gsm-title">
+    <h4 id="gsm-title">Math test, before and after training</h4>
+    <div class="paper plot" role="img" aria-label="Accuracy on the GSM8K test: 32.3% at the start, 43.8% after SFT, 50.2% after GRPO. The five GRPO runs scored 49.1% to 52.2%.">
+      <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="line" d="M120 184.7L480 108.0L860 65.3"/></svg>
+      <i class="run" style="--x:78%;--y:17.0%"></i><i class="run" style="--x:82%;--y:13.0%"></i><i class="run" style="--x:86%;--y:18.2%"></i><i class="run" style="--x:90%;--y:17.7%"></i><i class="run" style="--x:94%;--y:16.2%"></i><span class="stage" style="--x:12%;--y:46.2%"><b>32.3%</b></span><span class="stage" style="--x:48%;--y:27.0%"><b>43.8%</b></span><span class="stage" style="--x:86%;--y:16.3%"><b>50.2%</b></span>
+    </div>
+    <p class="ticks three"><span>start</span><span>after SFT</span><span>after GRPO</span></p>
+    <figcaption>Share of GSM8K questions that Qwen3.5-0.8B got right. Small dots are the five GRPO runs.</figcaption>
+  </figure>
+  <figure aria-labelledby="run-title">
+    <h4 id="run-title">Inside one GRPO run</h4>
+    <div class="paper plot" role="img" aria-label="Share of sampled answers that were right over 64 updates. It jumps between 14% and 55%, and the average of the last 16 updates goes from 33% to 37%.">
+      <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="raw" d="M0 160.4L15.9 97.9L31.7 202.1L47.6 191.7L63.5 160.4L79.4 295.8L95.2 150L111.1 306.3L127 243.8L142.9 118.8L158.7 212.5L174.6 87.5L190.5 264.6L206.3 97.9L222.2 181.3L238.1 97.9L254 202.1L269.8 118.8L285.7 150L301.6 233.3L317.5 191.7L333.3 222.9L349.2 254.2L365.1 139.6L381 233.3L396.8 129.2L412.7 129.2L428.6 150L444.4 129.2L460.3 97.9L476.2 108.3L492.1 170.8L507.9 118.8L523.8 212.5L539.7 212.5L555.6 160.4L571.4 181.3L587.3 160.4L603.2 77.1L619 97.9L634.9 254.2L650.8 170.8L666.7 97.9L682.5 150L698.4 150L714.3 35.4L730.2 118.8L746 254.2L761.9 35.4L777.8 108.3L793.7 170.8L809.5 118.8L825.4 139.6L841.3 275L857.1 181.3L873 170.8L888.9 118.8L904.8 212.5L920.6 35.4L936.5 108.3L952.4 285.4L968.3 97.9L984.1 202.1L1000 191.7"/><path class="line" d="M238.1 179.3L254 181.9L269.8 183.2L285.7 179.9L301.6 182.6L317.5 184.5L333.3 179.9L349.2 186.5L365.1 176L381 175.4L396.8 176L412.7 170.8L428.6 174.7L444.4 166.3L460.3 166.3L476.2 161.7L492.1 166.3L507.9 161.1L523.8 166.9L539.7 170.8L555.6 166.3L571.4 165.6L587.3 161.7L603.2 150.7L619 148L634.9 149.3L650.8 152L666.7 150L682.5 150L698.4 151.3L714.3 147.4L730.2 148L746 153.3L761.9 148L777.8 141.5L793.7 138.9L809.5 136.3L825.4 133.7L841.3 140.9L857.1 147.4L873 152L888.9 143.5L904.8 146.1L920.6 142.2L936.5 139.6L952.4 148L968.3 152L984.1 157.2L1000 153.3"/></svg>
+      <span class="stage" style="--x:23.8%;--y:44.8%"><b>33%</b></span><span class="stage last" style="--x:100%;--y:38.3%"><b>37%</b></span>
+    </div>
+    <p class="ticks two"><span>update 1</span><span>update 64</span></p>
+    <figcaption>Share of sampled answers that were right, from the published model’s real log. Every update sees new questions, so it’s noisy. Orange averages the last 16.</figcaption>
+  </figure>
+</div>
+<dl class="notes"><div><dt>Worked</dt><dd>GRPO added 6.3 points over SFT (95% interval 4.1 to 8.6).</dd></div><div><dt>Didn’t</dt><dd>DPO on 65 pairs gained nine answers and lost nine. GRPO also made answers 9% longer.</dd></div><div><dt>Running now</dt><dd>A SQL agent that can query a real database up to three times per question. No trained-model result yet.</dd></div></dl>
+<h4 class="extra-title">Smaller experiments</h4>
+<ul class="extra"><li><b>Variety beats volume.</b> 320 SQL examples spread over 40 query shapes got 40.9% right on shapes the model hadn’t seen. The same number over 10 shapes got 26.6%.</li><li><b>A calculator tool.</b> After GRPO, the model solved 70.6% of hard word problems with it, up from 57.1%. That wasn’t clearly better than more supervised training.</li><li><b>GRPO or just the right answers?</b> On SQL tasks with a 2B model, GRPO was 1.5 points ahead of learning only from correct samples. Ten seeds couldn’t settle it.</li></ul>
+<p class="tech">PyTorch, Transformers, PEFT, LoRA, SFT, DPO, GRPO, Qwen3.5</p>
+<p class="links"><a href="https://github.com/G1lollipop/LLM-Post-Training-Lab" target="_blank" rel="noopener">Code</a> <a href="https://github.com/G1lollipop/LLM-Post-Training-Lab/blob/main/EXPERIMENTS.md" target="_blank" rel="noopener">Experiment log</a> <a href="https://github.com/G1lollipop/LLM-Post-Training-Lab/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a> <a href="https://huggingface.co/G1lollipop/Qwen3.5-0.8B-GSM8K-SFT-LoRA" target="_blank" rel="noopener">SFT model</a> <a href="https://huggingface.co/G1lollipop/Qwen3.5-0.8B-GSM8K-GRPO-LoRA" target="_blank" rel="noopener">GRPO model</a></p>
         </div>
-        <div class="job-copy">
-          <p class="lead">I worked on an LLM support workflow that handled about 300 tickets a day.</p>
-          <dl class="figures">
-            <div class="main"><dt>Tickets resolved without staff, across the redesigned workflow</dt><dd>35% <span class="to">to</span> 75%</dd></div>
-            <div><dt>Invalid model outputs, on a 300-case evaluation</dt><dd>11% <span class="to">to</span> 2%</dd></div>
-            <div><dt>Latency, with 30% fewer tokens per ticket</dt><dd>9 s <span class="to">to</span> 6 s</dd></div>
-          </dl>
-          <ul class="points">
-            <li><strong>Reliability:</strong> I traced failures in LangSmith, then added Pydantic checks, targeted retries and limits on which tools each step could call.</li>
-            <li><strong>Cost and speed:</strong> I shortened prompts and removed redundant model calls.</li>
-            <li><strong>People in the loop:</strong> Redis checkpoints let staff add missing details and resume at the interrupted step, which saved about five minutes per interrupted ticket.</li>
-          </ul>
+      </details>
+
+      <details class="row" id="fitcore">
+        <summary>
+          <span class="who"><h3>FitCore</h3><span class="when">Jun – Dec 2026</span></span>
+          <span class="what"><span class="desc">A fitness app you just type to, with a RAG coach that reads papers and your own log.</span><span class="tech">Next.js, PostgreSQL, Gemini, hybrid search</span></span>
+          <span class="result"><svg viewBox="0 0 64 52" aria-hidden="true"><circle class="dot" cx="6" cy="10" r="2.6"/><circle class="dot" cx="17" cy="5" r="2.6"/><circle class="dot" cx="14" cy="19" r="2.6"/><circle class="hit" cx="28" cy="12" r="4.6"/><circle class="dot" cx="25" cy="27" r="2.6"/><circle class="dot" cx="38" cy="6" r="2.6"/><circle class="hit" cx="41" cy="21" r="4.6"/><circle class="dot" cx="52" cy="13" r="2.6"/><circle class="dot" cx="59" cy="26" r="2.6"/><circle class="dot" cx="9" cy="31" r="2.6"/><circle class="dot" cx="19" cy="41" r="2.6"/><circle class="hit" cx="33" cy="37" r="4.6"/><circle class="dot" cx="46" cy="35" r="2.6"/><circle class="dot" cx="56" cy="43" r="2.6"/><circle class="dot" cx="6" cy="46" r="2.6"/><circle class="dot" cx="31" cy="49" r="2.6"/><circle class="dot" cx="44" cy="48" r="2.6"/></svg><span><b>4,000+</b> <span class="cap">passages the coach can search</span></span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="more">
+<dl class="story"><div><dt>The question</dt><dd>Can logging food and training be as easy as sending a text, with advice that shows where it comes from?</dd></div><div><dt>What I built</dt><dd>You type a sentence or photograph a meal, and AI writes the log for you to correct. A coach answers from your own data and research papers.</dd></div><div><dt>How it works</dt><dd>The coach searches 4,064 passages from 233 open-access works. It joins vector search with BM25, and it can read your data but never change it.</dd></div></dl>
+<figure class="shots" aria-labelledby="shots-title">
+  <h4 id="shots-title">The app</h4>
+  <div>
+    <figure><img src="./assets/fitcore/today.webp" width="585" height="1266" loading="lazy" alt="Today screen: a push workout with four exercises, 455 kcal left of 2,940, and a box that asks What did you eat or lift?"><figcaption>Type what you ate or lifted.</figcaption></figure>
+    <figure><img src="./assets/fitcore/meal-photo.webp" width="585" height="1266" loading="lazy" alt="A photographed salmon plate, estimated at 785 kcal, with five foods that can each be changed or removed."><figcaption>Photograph a meal, then fix it.</figcaption></figure>
+    <figure><img src="./assets/fitcore/plan-change.webp" width="585" height="1266" loading="lazy" alt="Preview of a plan change. Bench press goes from 70 to 72.5 kg and dips replace triceps pushdowns. The app kept a rest day and says why."><figcaption>Check a plan change before it applies.</figcaption></figure>
+  </div>
+  <figcaption>Real screens with made-up data and example AI replies.</figcaption>
+</figure>
+<div class="charts">
+  <figure class="stepper coach" data-step="1" aria-labelledby="coach-title">
+    <h4 id="coach-title">How the coach finds an answer</h4>
+    <div class="controls" role="group" aria-label="Example questions" hidden>
+      <button type="button" aria-pressed="false" data-text="It reads your food, training and plan. It can read your data but never change it.">How much protein is left today?</button>
+      <button type="button" aria-pressed="true" data-text="It searches by meaning and by exact words, joins the two rankings and lists the papers it used.">Does creatine build strength?</button>
+      <button type="button" aria-pressed="false" data-text="Still an open problem. This needs both lookups, and the coach often makes only one.">Am I eating enough to build muscle?</button>
+    </div>
+    <div class="flow">
+      <p class="node log"><b>Your log</b><span>food, training, plan</span></p>
+      <p class="node papers"><b>Papers</b><span>vectors + BM25</span></p>
+      <p class="node answer"><b>Answer</b><span>with its sources</span></p>
+    </div>
+    <figcaption aria-live="polite">It searches by meaning and by exact words, joins the two rankings and lists the papers it used.</figcaption>
+  </figure>
+  <figure aria-labelledby="food-title">
+    <h4 id="food-title">Calorie estimates in range</h4>
+    <dl class="bars"><div><dt>My earlier fine-tuned model</dt><dd style="--n:0.448">39.1%</dd></div><div><dt>Gemini alone</dt><dd style="--n:0.904">78.8%</dd></div><div class="hit"><dt>A model picks a USDA food, code does the math</dt><dd style="--n:1">87.2%</dd></div></dl>
+    <figcaption>156 held-out phrases. Gemini was the fallback for three, and the test set favors the USDA design.</figcaption>
+  </figure>
+</div>
+<dl class="notes"><div><dt>Worked</dt><dd>Hybrid search now runs inside the live app, with no separate search server to keep awake.</dd></div><div><dt>Didn’t</dt><dd>LoRA on Gemma 4 gained 2.9 points, too little to be sure of (95% interval −2.2 to +8.0), so I left it out.</dd></div><div><dt>Still open</dt><dd>Questions that need both your log and the papers. I’m still working on the search.</dd></div></dl>
+<h4 class="extra-title">Under the hood</h4>
+<ul class="extra"><li><b>Nothing saves twice.</b> Each save carries a request ID and goes through in one database transaction, so a lost connection can’t double a meal.</li><li><b>Serving my own model.</b> I ran it with vLLM on an L40S GPU. A cold start took 134 seconds, so the live app uses Gemini.</li><li><b>Search is tested on every change.</b> Automated checks repeat 40 test questions and fail if the right papers drop too far.</li></ul>
+<p class="tech">Next.js, TypeScript, PostgreSQL, Supabase, Gemini, BM25, vLLM, LoRA</p>
+<p class="links"><a href="https://fitcore-web-eight.vercel.app/" target="_blank" rel="noopener">Try the demo, no sign-up</a> <a href="https://github.com/G1lollipop/fitcore" target="_blank" rel="noopener">Code</a> <a href="https://github.com/G1lollipop/fitcore/blob/main/docs/project-overview.md" target="_blank" rel="noopener">Overview</a> <a href="https://github.com/G1lollipop/fitcore/blob/main/nutrition/eval/results/r6-5-test.md" target="_blank" rel="noopener">Food test</a> <a href="https://github.com/G1lollipop/fitcore/blob/main/nutrition/eval/results/r7a-controls.md" target="_blank" rel="noopener">LoRA comparison</a></p>
         </div>
-      </article>
+      </details>
 
-      <article class="job" id="aqumon" aria-labelledby="aqumon-title">
-        <div class="job-heading">
-          <h3 id="aqumon-title">Aqumon</h3>
-          <p class="role">Backend development intern</p>
-          <p class="meta">March–July 2025<br>Shenzhen, China</p>
-          <p class="stack">Java, Spring Boot, RocketMQ, Redis, Kubernetes, AWS EKS</p>
-        </div>
-        <div class="job-copy">
-          <p class="lead">I worked on payments and authentication.</p>
-          <dl class="figures two">
-            <div class="main"><dt>Sustained requests per second</dt><dd>300 <span class="to">to</span> 500</dd></div>
-            <div><dt>Accounts where sharing was stopped</dt><dd>500+</dd></div>
-          </dl>
-          <ul class="points">
-            <li><strong>Payments:</strong> I saved Stripe events before dispatch through RocketMQ. Idempotency keys, database constraints and order-state checks kept repeated deliveries from applying the same payment update twice.</li>
-            <li><strong>Accounts:</strong> I added device binding and a single active session per account, in a service with more than 10,000 users.</li>
-            <li><strong>Traffic bursts:</strong> I combined rate limiting with autoscaling from two to four pods.</li>
-          </ul>
-        </div>
-      </article>
-    </section>
-
-    <section class="section projects" id="projects" aria-labelledby="projects-title">
-      <div class="wrap">
-        <h2 class="section-title" id="projects-title">Projects</h2>
-
-        <article class="project" id="post-training" aria-labelledby="post-training-title">
-          <div class="project-copy">
-            <p class="status">In progress</p>
-            <h3 id="post-training-title">LLM Post-Training Lab</h3>
-            <p class="stack">PyTorch, Transformers, PEFT, Qwen3.5 0.8B and 2B</p>
-            <p class="lead">I train small language models after pre-training, with my own SFT, DPO and GRPO loops in PyTorch.</p>
-            <ul class="points">
-              <li><strong>Result:</strong> on the official GSM8K test, GRPO added 6.3 points to the supervised model, averaged over five runs (95% interval 4.1 to 8.6). I fixed the plan in advance and used the test once. Answers also got 9% longer.</li>
-              <li><strong>What didn’t help:</strong> DPO on 65 preference pairs gained nine answers and lost nine.</li>
-              <li><strong>Running now:</strong> a SQL agent that can query a real database up to three times per question, trained on the public Spider data. There is no trained-model result yet.</li>
-            </ul>
-            <p class="links"><a href="https://github.com/G1lollipop/LLM-Post-Training-Lab" target="_blank" rel="noopener">Repository</a> <a href="https://github.com/G1lollipop/LLM-Post-Training-Lab/blob/main/EXPERIMENTS.md" target="_blank" rel="noopener">Experiment log</a> <a href="https://github.com/G1lollipop/LLM-Post-Training-Lab/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a> <a href="https://huggingface.co/G1lollipop/Qwen3.5-0.8B-GSM8K-SFT-LoRA" target="_blank" rel="noopener">SFT model</a> <a href="https://huggingface.co/G1lollipop/Qwen3.5-0.8B-GSM8K-GRPO-LoRA" target="_blank" rel="noopener">GRPO model</a></p>
-          </div>
-          <figure class="panel" aria-labelledby="lab-caption">
-            <figcaption id="lab-caption">From first training run to final test</figcaption>
-            <ol class="timeline">
-              <li><b>SFT</b><span>3,000 worked solutions</span></li>
-              <li><b>GRPO</b><span>64 updates on top of SFT</span></li>
-              <li><b>Repeated</b><span>Five new runs, +6.1 points</span></li>
-              <li class="hit"><b>Official test</b><span>+6.3 points over SFT</span></li>
-              <li class="open"><b>SQL agent</b><span>Running now, no result yet</span></li>
-            </ol>
-          </figure>
-        </article>
-
-        <article class="project wide" id="fitcore" aria-labelledby="fitcore-title">
-          <div class="project-copy">
-            <div>
-            <p class="status">Live app, RAG in progress</p>
-            <h3 id="fitcore-title">FitCore</h3>
-            <p class="stack">Next.js, PostgreSQL, Gemini. Research in PyTorch and vLLM</p>
-            <p class="lead">A phone-first fitness app. You type one sentence or photograph a meal, and AI writes the log for you to correct. A coach answers questions from your log and from research papers.</p>
-            <p class="links"><a href="https://fitcore-web-eight.vercel.app/" target="_blank" rel="noopener">Try the app</a> <a href="https://github.com/G1lollipop/fitcore" target="_blank" rel="noopener">Repository</a> <a href="https://github.com/G1lollipop/fitcore/blob/main/docs/project-overview.md" target="_blank" rel="noopener">Project overview</a> <a href="https://github.com/G1lollipop/fitcore/blob/main/nutrition/eval/results/r6-5-test.md" target="_blank" rel="noopener">Food test</a> <a href="https://github.com/G1lollipop/fitcore/blob/main/nutrition/eval/results/r7a-controls.md" target="_blank" rel="noopener">LoRA comparison</a> <span class="hint">Choose the demo in the app, no sign-up.</span></p>
-            </div>
-            <ul class="points">
-              <li><strong>RAG, in progress:</strong> hybrid search joins vector and BM25 rankings over passages from more than 200 open-access works.</li>
-              <li><strong>Food estimates:</strong> a model picks a USDA food and code does the arithmetic. That put more calorie estimates in range than my earlier fine-tuned model.</li>
-              <li><strong>What I didn’t ship:</strong> LoRA on Gemma 4 E4B gained 2.9 points, too little to be sure of (95% interval −2.2 to +8.0). I also served the food pipeline with vLLM on an L40S GPU, then moved the live app to Gemini because one cold start took 134 seconds.</li>
-            </ul>
-          </div>
-          <div class="panels">
-            <figure class="panel stepper coach" data-step="1" aria-labelledby="coach-title">
-              <p class="panel-title" id="coach-title">How the coach finds an answer</p>
-              <div class="controls" role="group" aria-label="Example questions" hidden>
-                <button type="button" aria-pressed="false" data-text="The coach reads your food, training and plan. It can read your data but never change it.">How much protein is left today?</button>
-                <button type="button" aria-pressed="true" data-text="The coach searches by meaning and by exact words, joins the two rankings and lists the papers it used.">Does creatine build strength?</button>
-                <button type="button" aria-pressed="false" data-text="Still an open problem. A question like this needs both lookups, and the coach often makes only one.">Am I eating enough to build muscle?</button>
-              </div>
-              <div class="flow">
-                <p class="node log"><b>Your log</b><span>Food, training, plan</span></p>
-                <div class="node papers"><b>Papers</b><span class="pair"><i>Vectors</i><i>BM25</i></span><span>Rankings joined</span></div>
-                <p class="node answer"><b>Answer</b><span>With the papers it used</span></p>
-              </div>
-              <figcaption aria-live="polite">The coach searches by meaning and by exact words, joins the two rankings and lists the papers it used.</figcaption>
-            </figure>
-            <figure class="panel" aria-labelledby="food-caption">
-              <figcaption id="food-caption">Calorie estimates in range, 156 held-out phrases</figcaption>
-              <dl class="bars">
-                <div><dt>My earlier fine-tuned model</dt><dd style="--n:0.391">39.1%</dd></div>
-                <div><dt>Gemini alone</dt><dd style="--n:0.788">78.8%</dd></div>
-                <div class="hit"><dt>USDA food, picked by a model</dt><dd style="--n:0.872">87.2%</dd></div>
-              </dl>
-              <p class="note">Gemini was the fallback for three phrases. The test set favors the USDA design.</p>
-            </figure>
-          </div>
-        </article>
-
-        <article class="project wide" id="atlas" aria-labelledby="atlas-title">
-          <div class="project-copy">
-            <div>
-            <h3 id="atlas-title">Atlas</h3>
-            <p class="stack">Go, PostgreSQL, Redis, Kubernetes, OpenTelemetry</p>
-            <p class="lead">A job scheduler for mixed CPU and GPU work. I extended a Go scheduler to match each job to a worker by CPU, memory, GPU and VRAM.</p>
-            <p class="links"><a href="https://github.com/G1lollipop/atlas" target="_blank" rel="noopener">Repository</a> <a href="https://github.com/G1lollipop/atlas/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener">Benchmarks</a> <a href="https://github.com/G1lollipop/atlas/blob/main/docs/CHAOS.md" target="_blank" rel="noopener">Failure tests</a> <a href="https://github.com/G1lollipop/atlas/blob/main/docs/PROVENANCE.md" target="_blank" rel="noopener">Project origins</a></p>
-            </div>
-            <ul class="points">
-              <li><strong>GPU placement:</strong> best fit left 16% less VRAM stranded than first fit, with no gain in throughput. The GPUs in these tests are simulated.</li>
-              <li><strong>Crash recovery:</strong> I killed a worker right after a database commit. The retry reused the same execution key, and the database held one protected write across two attempts.</li>
-            </ul>
-          </div>
-          <div class="panels">
-            <figure class="panel" aria-labelledby="fit-caption">
-              <figcaption id="fit-caption">Where a job that needs 4 GB goes</figcaption>
-              <dl class="bars gpus">
-                <div class="hit"><dt>8 GB GPU <span>chosen, 4 GB spare</span></dt><dd style="--n:0.5"></dd></div>
-                <div><dt>48 GB GPU <span>left free for a big job</span></dt><dd style="--n:0.083"></dd></div>
-              </dl>
-              <p class="note">Best fit picks the smallest GPU with enough memory, so the large one stays free.</p>
-            </figure>
-            <figure class="panel stepper trace" data-step="0" aria-labelledby="trace-title">
-              <p class="panel-title" id="trace-title">Two attempts, one write</p>
-              <svg viewBox="0 0 420 150" role="img" aria-label="A scheduler sends the job to two workers in succession. Both use the same execution key to write to PostgreSQL.">
+      <details class="row" id="atlas">
+        <summary>
+          <span class="who"><h3>Atlas</h3><span class="when">Sep – Nov 2026</span></span>
+          <span class="what"><span class="desc">A job scheduler in Go for CPUs and GPUs, with neural forecasts of what’s coming.</span><span class="tech">Go, PostgreSQL, Kubernetes, PyTorch</span></span>
+          <span class="result"><svg viewBox="0 0 64 52" aria-hidden="true"><path class="base" d="M2 50H62"/><path class="rise" d="M8 8.0L54 45.3"/><circle class="from" cx="8" cy="8.0" r="4.5"/><circle class="to" cx="54" cy="45.3" r="6"/></svg><span><b>1.44 ms</b> <span class="cap">per live forecast, from 80 ms</span></span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="more">
+<dl class="story"><div><dt>The question</dt><dd>When a worker dies mid-job, how do you keep work from being lost or done twice? And can a forecast add workers before a queue builds up?</dd></div><div><dt>What I built</dt><dd>I extended an existing Go scheduler so it places work by GPU memory and recovers after crashes. Then I trained forecasting models to scale it.</dd></div><div><dt>How it works</dt><dd>Capacity is reserved in one PostgreSQL transaction, and workers must keep renewing a lease. A forecast then sets how many workers to run.</dd></div></dl>
+<div class="charts">
+  <figure class="stepper trace" data-step="0" aria-labelledby="trace-title">
+    <h4 id="trace-title">A worker dies, and nothing runs twice</h4>
+    <svg viewBox="0 0 420 150" role="img" aria-label="A scheduler sends the job to two workers in succession. Both use the same execution key to write to PostgreSQL.">
                 <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path class="head" d="M0 0L6 3L0 6Z"/></marker></defs>
                 <g class="wire" marker-end="url(#arrow)">
                   <path class="first" d="M97 75H118Q128 75 128 65V40Q128 30 138 30H157"/>
@@ -287,77 +232,94 @@
                 </g>
                 <g class="crash"><circle cx="256" cy="12" r="11"/><path d="M252 8L260 16M252 16L260 8"/></g>
               </svg>
-              <div class="controls" role="group" aria-label="Walkthrough steps" hidden>
-                <button type="button" aria-pressed="true" data-text="Worker A commits the database write. The scheduler is still waiting for confirmation.">1. Commit</button>
-                <button type="button" aria-pressed="false" data-text="Worker A crashes before acknowledging the job. Its lease expires, so the scheduler can assign a retry.">2. Crash</button>
-                <button type="button" aria-pressed="false" data-text="Worker B retries with the same execution key. The database recognizes the earlier write and skips the duplicate.">3. Retry</button>
-              </div>
-              <figcaption aria-live="polite">Worker A commits the database write. The scheduler is still waiting for confirmation.</figcaption>
-              <noscript><p>After A crashes, B retries with the same key. The database keeps one write.</p></noscript>
-            </figure>
-          </div>
-        </article>
+    <div class="controls" role="group" aria-label="Walkthrough steps" hidden>
+      <button type="button" aria-pressed="true" data-text="Worker A commits its database write. The scheduler is still waiting to hear back.">1. Commit</button>
+      <button type="button" aria-pressed="false" data-text="Worker A is killed before it reports. Its lease runs out, so the job can be retried.">2. Crash</button>
+      <button type="button" aria-pressed="false" data-text="Worker B retries with the same key. The database sees the earlier write and keeps just one.">3. Retry</button>
+    </div>
+    <figcaption aria-live="polite">Worker A commits its database write. The scheduler is still waiting to hear back.</figcaption>
+    <noscript><p>After A crashes, B retries with the same key. The database keeps one write.</p></noscript>
+  </figure>
+  <figure id="autoscaler" aria-labelledby="queue-title">
+    <h4 id="queue-title">Jobs left waiting on real Azure traffic</h4>
+    <dl class="bars"><div><dt>Scaling on queue length</dt><dd style="--n:1">854</dd></div><div><dt>My NHITS neural forecast</dt><dd style="--n:0.874">747</dd></div><div><dt>Moving average</dt><dd style="--n:0.864">738</dd></div><div class="hit"><dt>Steady schedule, no forecast</dt><dd style="--n:0.523">447</dd></div></dl>
+    <figcaption>Millions of job-minutes at the same worker cost, lower is better. Offline replays, middle of three budgets.</figcaption>
+  </figure>
+</div>
+<dl class="notes"><div><dt>Worked</dt><dd>One live forecast went from 80 ms to 1.44 ms on a CPU. All 8,640 scaling decisions I checked stayed the same.</dd></div><div><dt>Didn’t</dt><dd>My neural forecast had 14.2% lower error than a moving average, but a steady schedule won all 12 tests.</dd></div><div><dt>Still open</dt><dd>A trial on a live cluster and on real GPUs. The GPUs so far were simulated.</dd></div></dl>
+<h4 class="extra-title">More measurements</h4>
+<ul class="extra"><li><b>Crash tests.</b> Seven failure scenarios with real processes, including killed workers and a killed scheduler. All 41 checks passed.</li><li><b>Throughput.</b> 25 to 97 jobs a second from 1 to 16 workers, on one machine with short test jobs.</li><li><b>Placement.</b> Picking the tightest fit left 16% less GPU memory stranded than taking the first fit, but didn’t raise throughput.</li></ul>
+<p class="tech">Go, PostgreSQL, Redis, Kubernetes, OpenTelemetry, Python, PyTorch, NHITS</p>
+<p class="links"><a href="https://github.com/G1lollipop/atlas" target="_blank" rel="noopener">Scheduler code</a> <a href="https://github.com/G1lollipop/atlas-predictive-autoscaler" target="_blank" rel="noopener">Autoscaler code</a> <a href="https://github.com/G1lollipop/atlas/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener">Benchmarks</a> <a href="https://github.com/G1lollipop/atlas/blob/main/docs/CHAOS.md" target="_blank" rel="noopener">Failure tests</a> <a href="https://github.com/G1lollipop/atlas-predictive-autoscaler/blob/main/atlas_scaler/azure-budget-results.json" target="_blank" rel="noopener">Azure results</a> <a href="https://github.com/G1lollipop/atlas/blob/main/docs/PROVENANCE.md" target="_blank" rel="noopener">Project origins</a></p>
+        </div>
+      </details>
 
-        <article class="project" id="autoscaler" aria-labelledby="autoscaler-title">
-          <div class="project-copy">
-            <h3 id="autoscaler-title">Atlas Predictive Autoscaler</h3>
-            <p class="stack">Python, NumPy, ridge regression. Based on the HPA-Plus design</p>
-            <p class="lead">Can a forecast shorten the queue without paying for more worker time? I trained a model to predict job arrivals three minutes ahead, then compared it with scaling on queue length. Both got the same worker-minutes.</p>
-            <ul class="points">
-              <li><strong>CPU:</strong> forecasting cut the backlog by 95.5% on periodic traffic.</li>
-              <li><strong>GPU:</strong> under a tighter budget, forecasting made the backlog 55.8% worse. Scaling too early hurts when there is little capacity to spare.</li>
-            </ul>
-            <p>These are simulations, and a trial on a live cluster is still to come.</p>
-            <p class="links"><a href="https://github.com/G1lollipop/atlas-predictive-autoscaler" target="_blank" rel="noopener">Repository</a> <a href="https://github.com/G1lollipop/atlas-predictive-autoscaler/blob/main/atlas_scaler/cpu-results.json" target="_blank" rel="noopener">CPU results</a> <a href="https://github.com/G1lollipop/atlas-predictive-autoscaler/blob/main/atlas_scaler/gpu-results.json" target="_blank" rel="noopener">GPU results</a></p>
-          </div>
-          <figure class="panel" aria-labelledby="queue-caption">
-            <figcaption id="queue-caption">Queued job-minutes per day in simulation (lower is better)</figcaption>
-            <h4>CPU pool</h4>
-            <dl class="bars">
-              <div><dt>Queue trigger</dt><dd style="--n:1">91,276</dd></div>
-              <div class="hit"><dt>Forecast</dt><dd style="--n:0.0448">4,092</dd></div>
-            </dl>
-            <h4>GPU pool</h4>
-            <dl class="bars">
-              <div><dt>Queue trigger</dt><dd style="--n:0.4067">37,122</dd></div>
-              <div class="hit"><dt>Forecast</dt><dd style="--n:0.6335">57,823</dd></div>
-            </dl>
-          </figure>
-        </article>
-      </div>
     </section>
 
-    <section class="section wrap background" aria-label="Skills and education">
+    <section class="section wrap" id="experience" aria-labelledby="experience-title">
+      <div class="head"><h2 id="experience-title">Internships</h2></div>
+      <details class="row" id="autoagents">
+        <summary>
+          <span class="who"><h3>Autoagents</h3><span class="when">Mar – Jul 2026</span></span>
+          <span class="what"><span class="desc">Agent development intern in Beijing. An LLM support workflow for about 300 tickets a day.</span><span class="tech">Python, LangGraph, LangSmith, Redis</span></span>
+          <span class="result"><svg viewBox="0 0 64 52" aria-hidden="true"><path class="base" d="M2 50H62"/><path class="rise" d="M8 28.3L54 8.0"/><circle class="from" cx="8" cy="28.3" r="4.5"/><circle class="to" cx="54" cy="8.0" r="6"/></svg><span><b>75%</b> <span class="cap">resolved without staff, from 35%</span></span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="more">
+<dl class="story"><div><dt>The problem</dt><dd>Support tickets came in eight categories, and about two in three still needed a person.</dd></div><div><dt>What I did</dt><dd>I traced failures in LangSmith, then added output checks, targeted retries and limits on which tools each step could call.</dd></div><div><dt>Picking up again</dt><dd>Redis checkpoints let staff fill in a missing detail and carry on. That saved about five minutes per interrupted ticket.</dd></div></dl>
+<div class="metrics">
+  <div class="metric"><svg viewBox="0 0 64 52" aria-hidden="true"><path class="base" d="M2 50H62"/><path class="rise" d="M8 8.0L54 39.1"/><circle class="from" cx="8" cy="8.0" r="4.5"/><circle class="to" cx="54" cy="39.1" r="6"/></svg><p><b>2%</b><span>invalid model outputs, from 11%, on 300 test cases</span></p></div>
+  <div class="metric"><svg viewBox="0 0 64 52" aria-hidden="true"><path class="base" d="M2 50H62"/><path class="rise" d="M8 8.0L54 20.7"/><circle class="from" cx="8" cy="8.0" r="4.5"/><circle class="to" cx="54" cy="20.7" r="6"/></svg><p><b>6 s</b><span>latency, from 9 s</span></p></div>
+  <div class="metric"><svg viewBox="0 0 64 52" aria-hidden="true"><path class="base" d="M2 50H62"/><path class="rise" d="M8 8.0L54 19.4"/><circle class="from" cx="8" cy="8.0" r="4.5"/><circle class="to" cx="54" cy="19.4" r="6"/></svg><p><b>30%</b><span>fewer tokens per ticket</span></p></div>
+</div>
+<p class="tech">Python, LangGraph, LangSmith, Redis, Pydantic</p>
+        </div>
+      </details>
+
+      <details class="row" id="aqumon">
+        <summary>
+          <span class="who"><h3>Aqumon</h3><span class="when">Mar – Jul 2025</span></span>
+          <span class="what"><span class="desc">Backend development intern in Shenzhen. Payments, sign-in and traffic bursts.</span><span class="tech">Java, Spring Boot, RocketMQ, AWS EKS</span></span>
+          <span class="result"><svg viewBox="0 0 64 52" aria-hidden="true"><path class="base" d="M2 50H62"/><path class="rise" d="M8 23.2L54 8.0"/><circle class="from" cx="8" cy="23.2" r="4.5"/><circle class="to" cx="54" cy="8.0" r="6"/></svg><span><b>500/s</b> <span class="cap">requests handled, from 300/s</span></span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="more">
+<dl class="story"><div><dt>Payments</dt><dd>I saved every Stripe event before passing it on through RocketMQ. Keys, database constraints and order checks stopped duplicate payment updates.</dd></div><div><dt>Sign-in</dt><dd>Tokens tied to one device, with one active session per account, stopped people from sharing logins.</dd></div><div><dt>Traffic bursts</dt><dd>Rate limiting smoothed the spikes, and the service scaled itself from two pods to four when it had to.</dd></div></dl>
+<div class="metrics">
+  <div class="metric"><svg viewBox="0 0 64 52" aria-hidden="true"><path class="base" d="M2 50H62"/><path class="rise" d="M8 27.0L54 8.0"/><circle class="from" cx="8" cy="27.0" r="4.5"/><circle class="to" cx="54" cy="8.0" r="6"/></svg><p><b>4 pods</b><span>under load, from two</span></p></div>
+  <div class="metric plain"><p><b>500+</b><span>accounts where login sharing stopped</span></p></div>
+  <div class="metric plain"><p><b>10,000+</b><span>users on the service</span></p></div>
+</div>
+<p class="tech">Java, Spring Boot, RocketMQ, Redis, JWT, Kubernetes, AWS EKS</p>
+        </div>
+      </details>
+
+    </section>
+
+    <section class="section wrap background" aria-label="Tech stack and education">
       <div id="skills">
-        <h2 class="section-title">Skills</h2>
-        <dl class="skills-list">
+        <h2>Stack</h2>
+        <dl class="table">
           <div><dt>Post-training</dt><dd>PyTorch, SFT, DPO, GRPO, LoRA, Transformers, PEFT</dd></div>
           <div><dt>RAG and agents</dt><dd>LangGraph, LangSmith, pgvector, BM25, Pydantic, Gemini, Gemma, vLLM, scikit-learn</dd></div>
           <div><dt>Languages</dt><dd>Python, Java, Go, C++, SQL, TypeScript</dd></div>
-          <div><dt>Backend and web</dt><dd>Spring Boot, FastAPI, React, Next.js, PostgreSQL, MySQL, Redis, RocketMQ, Supabase</dd></div>
+          <div><dt>Backend, web</dt><dd>Spring Boot, FastAPI, React, Next.js, PostgreSQL, MySQL, Redis, RocketMQ, Supabase</dd></div>
           <div><dt>Infrastructure</dt><dd>AWS, Docker, Kubernetes, OpenTelemetry, Prometheus, Linux</dd></div>
         </dl>
       </div>
       <div id="education">
-        <h2 class="section-title">Education</h2>
-        <div class="school">
-          <h3>Rice University</h3>
-          <p>Master of Computer Science</p>
-          <p class="meta">August 2026 to December 2027 (expected), Houston, TX</p>
-        </div>
-        <div class="school">
-          <h3>Shenzhen University</h3>
-          <p>B.E. in Computer Science and Technology</p>
-          <p class="meta">September 2021 to July 2025, Shenzhen, China</p>
-        </div>
+        <h2>Education</h2>
+        <dl class="table schools">
+          <div><dt>Rice University</dt><dd>Master of Computer Science, Houston<br>Aug 2026 – Dec 2027 (expected)</dd></div>
+          <div><dt>Shenzhen University</dt><dd>B.E. in Computer Science and Technology<br>Sep 2021 – Jul 2025</dd></div>
+        </dl>
       </div>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <h2 id="contact-title">Hiring for Summer 2027?</h2>
-        <p>I’m looking for internships in AI, machine learning and software engineering in the US, and I’m open to relocation.</p>
-        <p class="contact-actions">
+        <p>
           <a class="button" href="mailto:hy75@rice.edu">hy75@rice.edu</a>
           <a href="https://www.linkedin.com/in/herbert-yu-rice/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/G1lollipop" target="_blank" rel="noopener">GitHub</a>

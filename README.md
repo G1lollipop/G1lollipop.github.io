@@ -4,12 +4,13 @@ Personal portfolio for internships in AI, machine learning and software engineer
 
 **Live site:** [g1lollipop.github.io](https://g1lollipop.github.io/)
 
-One page with two internships (Autoagents and Aqumon) and four projects: [LLM Post-Training Lab](https://github.com/G1lollipop/LLM-Post-Training-Lab), [FitCore](https://github.com/G1lollipop/fitcore), [Atlas](https://github.com/G1lollipop/atlas) and [Atlas Predictive Autoscaler](https://github.com/G1lollipop/atlas-predictive-autoscaler). Results link to the published evaluations, and the text matches the [GitHub profile](https://github.com/G1lollipop).
+One page with three projects ([LLM Post-Training Lab](https://github.com/G1lollipop/LLM-Post-Training-Lab), [FitCore](https://github.com/G1lollipop/fitcore) and [Atlas](https://github.com/G1lollipop/atlas) with its [autoscaler](https://github.com/G1lollipop/atlas-predictive-autoscaler)) and two internships (Autoagents and Aqumon). Everything fits in a short list, and each row opens for the full story. Each open row has its own address, such as [`/#fitcore`](https://g1lollipop.github.io/#fitcore). Results link to the published evaluations, and the text matches the [GitHub profile](https://github.com/G1lollipop).
 
 ## Files
 
 - `index.html`, `styles.css` and `portfolio.js` are the whole site. There is no build step.
-- [`assets`](assets) holds the fonts, icon, link preview picture and résumé.
+- Rows are plain `<details>` elements, so they open without JavaScript too. `portfolio.js` keeps the address in step and runs the two small figures.
+- [`assets`](assets) holds the fonts, icon, app screenshots, link preview picture and résumé.
 
 ## Résumé
 
